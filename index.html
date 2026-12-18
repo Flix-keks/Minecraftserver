@@ -10,6 +10,9 @@
     <title>FlixGames.net</title>
 
     <style>
+        /* GPU-Layer früh anlegen, weniger Paint */
+        *, *::before, *::after { box-sizing: border-box; }
+
         body {
             margin: 0;
             min-height: 100vh;
@@ -21,6 +24,7 @@
                 radial-gradient(circle at 20% 10%, rgba(45, 212, 191, 0.35) 0%, transparent 40%),
                 radial-gradient(circle at 85% 80%, rgba(168, 85, 247, 0.4) 0%, transparent 45%),
                 linear-gradient(160deg, #020617 0%, #0f172a 40%, #1e1b4b 100%);
+            background-attachment: fixed;
             color: white;
             font-family: Arial, sans-serif;
             text-align: center;
@@ -34,19 +38,21 @@
             inset: 0;
             background: linear-gradient(135deg, rgba(45, 212, 191, 0.12), transparent 45%, rgba(168, 85, 247, 0.15));
             pointer-events: none;
+            /* kein will-change hier – statischer Overlay */
         }
 
-        /* Boss Bars oben Mitte */
+        /* ---------- Boss Bars ---------- */
         .bossbars {
             position: fixed;
             top: 18px;
             left: 50%;
-            transform: translateX(-50%);
+            transform: translate3d(-50%, 0, 0); /* GPU */
             z-index: 20;
             display: flex;
             flex-direction: column;
             gap: 10px;
             width: min(520px, 92vw);
+            contain: layout style; /* Layout-Isolation */
         }
 
         .bossbar {
@@ -71,59 +77,61 @@
             border-radius: 4px;
             background: rgba(0, 0, 0, 0.55);
             border: 2px solid rgba(255, 255, 255, 0.25);
-            box-shadow: 0 0 12px rgba(0, 0, 0, 0.45), inset 0 0 8px rgba(0, 0, 0, 0.4);
+            box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.4); /* weniger teure outer-shadows */
             overflow: hidden;
             position: relative;
+            transform: translateZ(0); /* eigener Layer */
         }
 
         .bossbar-fill {
             height: 100%;
-            width: 0%;
+            width: 100%;
+            transform-origin: left center;
+            transform: scaleX(0) translateZ(0);
             border-radius: 2px;
-            transition: width 0.6s ease;
             position: relative;
+            /* nur transform + opacity animieren */
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform, opacity;
+            backface-visibility: hidden;
         }
 
         .bossbar-fill.nether {
             background: linear-gradient(90deg, #7f1d1d, #ef4444, #fbbf24);
-            box-shadow: 0 0 10px rgba(239, 68, 68, 0.55);
-            animation: pulseNether 2.2s ease-in-out infinite;
+            animation: pulseGlow 2.4s ease-in-out infinite;
         }
 
         .bossbar-fill.end {
             background: linear-gradient(90deg, #4c1d95, #a855f7, #e9d5ff);
-            box-shadow: 0 0 10px rgba(168, 85, 247, 0.55);
-            animation: pulseEnd 2.2s ease-in-out infinite;
+            animation: pulseGlow 2.4s ease-in-out infinite;
+            animation-delay: 0.35s;
         }
 
         .bossbar-fill::after {
             content: "";
             position: absolute;
             inset: 0;
-            background: linear-gradient(180deg, rgba(255,255,255,0.25), transparent 55%);
+            background: linear-gradient(180deg, rgba(255,255,255,0.22), transparent 55%);
             pointer-events: none;
         }
 
-        @keyframes pulseNether {
-            0%, 100% { filter: brightness(1); }
-            50% { filter: brightness(1.15); }
-        }
-
-        @keyframes pulseEnd {
-            0%, 100% { filter: brightness(1); }
-            50% { filter: brightness(1.18); }
+        /* Nur opacity – compositing-freundlich, kein filter/brightness */
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.86; }
+            50% { opacity: 1; }
         }
 
         .bossbar-pct {
             position: absolute;
             right: 8px;
             top: 50%;
-            transform: translateY(-50%);
+            transform: translate3d(0, -50%, 0);
             font-size: 0.65rem;
             font-weight: 700;
             color: #fff;
             text-shadow: 0 1px 3px #000;
             z-index: 2;
+            pointer-events: none;
         }
 
         .title-container {
@@ -133,56 +141,51 @@
             z-index: 5;
         }
 
+        /* Titel: Hintergrundposition ist ok, aber seltener & ohne text-shadow-Animation */
         h1 {
             margin: 0;
             font-size: 3rem;
             font-weight: 900;
             letter-spacing: 2px;
             background: linear-gradient(90deg, #2dd4bf, #a855f7, #c084fc, #2dd4bf);
-            background-size: 300% 100%;
+            background-size: 200% 100%; /* kleiner = weniger Arbeit */
             -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
             background-clip: text;
+            -webkit-text-fill-color: transparent;
             color: transparent;
-            text-shadow: 0 0 18px rgba(45, 212, 191, 0.35);
-            animation: titleGlow 6s ease infinite;
+            animation: titleGlow 8s linear infinite; /* linear = gleichmäßiger, weniger CPU-Spikes */
+            will-change: background-position;
         }
 
         @keyframes titleGlow {
-            0%, 100% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
+            from { background-position: 0% 50%; }
+            to   { background-position: 200% 50%; } /* durchlaufend, kein reverse-Ruckler */
+        }
+
+        .clock, .date {
+            position: fixed;
+            top: 20px;
+            z-index: 10;
+            background: rgba(15, 23, 42, 0.8);
+            padding: 10px 14px;
+            border-radius: 999px;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            /* statisch – keine Animation */
+            transform: translateZ(0);
         }
 
         .clock {
-            position: fixed;
-            top: 20px;
             left: 20px;
-            z-index: 10;
             color: #ccfbf1;
-            background: rgba(15, 23, 42, 0.8);
-            padding: 10px 14px;
-            border-radius: 999px;
             border: 1px solid rgba(45, 212, 191, 0.5);
-            box-shadow: 0 0 12px rgba(45, 212, 191, 0.25);
-            font-size: 1rem;
-            font-weight: 700;
-            letter-spacing: 0.5px;
         }
 
         .date {
-            position: fixed;
-            top: 20px;
             right: 20px;
-            z-index: 10;
             color: #e9d5ff;
-            background: rgba(15, 23, 42, 0.8);
-            padding: 10px 14px;
-            border-radius: 999px;
             border: 1px solid rgba(168, 85, 247, 0.5);
-            box-shadow: 0 0 12px rgba(168, 85, 247, 0.25);
-            font-size: 1rem;
-            font-weight: 700;
-            letter-spacing: 0.5px;
         }
 
         .nav {
@@ -195,22 +198,25 @@
         }
 
         .nav a {
-            color: #ffffff;
+            color: #fff;
             text-decoration: none;
             padding: 12px 18px;
             border-radius: 999px;
             background: rgba(15, 23, 42, 0.85);
             border: 1px solid rgba(45, 212, 191, 0.7);
             font-weight: bold;
-            box-shadow: 0 0 12px rgba(45, 212, 191, 0.2);
-            transition: all 0.25s ease;
+            /* nur transform animieren */
+            transition: transform 0.18s ease, background-color 0.18s ease;
+            transform: translateZ(0);
         }
 
         .nav a:hover {
             background: linear-gradient(135deg, #14b8a6, #7c3aed);
-            color: #ffffff;
-            transform: translateY(-3px) scale(1.03);
-            box-shadow: 0 0 16px rgba(168, 85, 247, 0.45);
+            transform: translate3d(0, -3px, 0) scale(1.03);
+        }
+
+        .nav a:active {
+            transform: translate3d(0, -1px, 0) scale(1.01);
         }
 
         #mainContent {
@@ -225,23 +231,35 @@
             h1 { font-size: 2.1rem; }
             .bossbars { top: 70px; }
         }
+
+        /* Bewegung reduzieren */
+        @media (prefers-reduced-motion: reduce) {
+            h1, .bossbar-fill {
+                animation: none !important;
+            }
+            .bossbar-fill, .nav a {
+                transition: none !important;
+            }
+            .nav a:hover {
+                transform: none;
+            }
+        }
     </style>
 </head>
 <body>
-    <!-- Boss Bars oben Mitte -->
     <div class="bossbars">
         <div class="bossbar">
-            <div class="bossbar-label nether">Nether Eröffnung</div>
+            <div class="bossbar-label nether">Nether Eröffnung — 17.</div>
             <div class="bossbar-track">
-                <div class="bossbar-fill nether" id="netherBar" style="width: 62%;"></div>
-                <span class="bossbar-pct" id="netherPct">62%</span>
+                <div class="bossbar-fill nether" id="netherBar"></div>
+                <span class="bossbar-pct" id="netherPct">17.</span>
             </div>
         </div>
         <div class="bossbar">
-            <div class="bossbar-label end">End Eröffnung</div>
+            <div class="bossbar-label end">End Eröffnung — Coming Soon</div>
             <div class="bossbar-track">
-                <div class="bossbar-fill end" id="endBar" style="width: 28%;"></div>
-                <span class="bossbar-pct" id="endPct">28%</span>
+                <div class="bossbar-fill end" id="endBar"></div>
+                <span class="bossbar-pct" id="endPct">Soon</span>
             </div>
         </div>
     </div>
@@ -263,39 +281,89 @@
     </div>
 
     <script>
-        const clockEl = document.getElementById('clock');
-        const dateEl = document.getElementById('date');
+        (() => {
+            'use strict';
 
-        function updateClock() {
-            const now = new Date();
-            clockEl.textContent = new Intl.DateTimeFormat('de-DE', {
+            const clockEl = document.getElementById('clock');
+            const dateEl = document.getElementById('date');
+            const netherBar = document.getElementById('netherBar');
+            const endBar = document.getElementById('endBar');
+            const netherPct = document.getElementById('netherPct');
+            const endPct = document.getElementById('endPct');
+
+            const timeFmt = new Intl.DateTimeFormat('de-DE', {
                 timeZone: 'Europe/Berlin',
                 hour: '2-digit',
                 minute: '2-digit',
                 hour12: false
-            }).format(now) + ' Uhr';
-
-            dateEl.textContent = new Intl.DateTimeFormat('de-DE', {
+            });
+            const dateFmt = new Intl.DateTimeFormat('de-DE', {
                 timeZone: 'Europe/Berlin',
                 weekday: 'long',
                 day: '2-digit',
                 month: '2-digit',
                 year: 'numeric'
-            }).format(now);
-        }
+            });
 
-        updateClock();
-        setInterval(updateClock, 1000);
+            let lastMinute = -1;
+            let lastDateKey = '';
 
-        /* Bossbar-Werte hier anpassen (0-100) */
-        function setBossbar(barId, pctId, value) {
-            const v = Math.max(0, Math.min(100, Number(value) || 0));
-            document.getElementById(barId).style.width = v + '%';
-            document.getElementById(pctId).textContent = v + '%';
-        }
+            function updateClock(now = new Date()) {
+                const minute = now.getMinutes();
+                if (minute !== lastMinute) {
+                    lastMinute = minute;
+                    clockEl.textContent = timeFmt.format(now) + ' Uhr';
+                }
+                const dateKey = now.getFullYear() + '-' + now.getMonth() + '-' + now.getDate();
+                if (dateKey !== lastDateKey) {
+                    lastDateKey = dateKey;
+                    dateEl.textContent = dateFmt.format(now);
+                }
+            }
 
-        setBossbar('netherBar', 'netherPct', 62);
-        setBossbar('endBar', 'endPct', 28);
+            function startClock() {
+                updateClock();
+                const msToNextSecond = 1000 - (Date.now() % 1000);
+                setTimeout(() => {
+                    updateClock();
+                    setInterval(() => updateClock(), 1000);
+                }, msToNextSecond);
+            }
+
+            function setBossbar(barEl, pctEl, value, labelText) {
+                const v = Math.max(0, Math.min(100, Number(value) || 0));
+                barEl.style.transform = 'scaleX(' + (v / 100) + ') translateZ(0)';
+                pctEl.textContent = labelText != null ? labelText : (v + '%');
+            }
+
+            function netherProgress() {
+                const now = new Date();
+                const target = new Date(now.getFullYear(), now.getMonth(), 17, 0, 0, 0);
+                if (now >= target) return 100;
+                const start = new Date(now.getFullYear(), now.getMonth(), 1);
+                const total = target - start;
+                const done = now - start;
+                return Math.max(0, Math.min(100, Math.round((done / total) * 100)));
+            }
+
+            function initBossbars() {
+                setBossbar(netherBar, netherPct, 0, '17.');
+                setBossbar(endBar, endPct, 0, 'Soon');
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        setBossbar(netherBar, netherPct, netherProgress(), '17.');
+                        setBossbar(endBar, endPct, 12, 'Soon');
+                    });
+                });
+            }
+
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden) updateClock();
+            });
+
+            startClock();
+            initBossbars();
+        })();
     </script>
 </body>
 </html>
