@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FlixGames.net – Regeln">
+    <link rel="canonical" href="https://flixgames.net/regeln.html">
+    <title>Regeln – FlixGames.net</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 20% 10%, rgba(45, 212, 191, 0.35) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(168, 85, 247, 0.4) 0%, transparent 45%),
+                linear-gradient(160deg, #020617 0%, #0f172a 40%, #1e1b4b 100%);
+            background-attachment: fixed;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 24px 16px 60px;
+        }
+        .wrap { max-width: 1000px; margin: 0 auto; }
+        .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+        .back, .nav a {
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(45, 212, 191, 0.7);
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: transform 0.18s ease, background-color 0.18s ease;
+        }
+        .back:hover, .nav a:hover { background: linear-gradient(135deg, #14b8a6, #7c3aed); transform: translateY(-2px); }
+        .nav { display: flex; flex-wrap: wrap; gap: 8px; }
+        .nav a.active { background: linear-gradient(135deg, #14b8a6, #7c3aed); }
+        h1 {
+            margin: 0 0 8px;
+            font-size: 2.4rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-align: center;
+            background: linear-gradient(90deg, #2dd4bf, #a855f7, #c084fc, #2dd4bf);
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            animation: titleGlow 8s linear infinite;
+        }
+        @keyframes titleGlow { from { background-position: 0% 50%; } to { background-position: 200% 50%; } }
+        .sub { text-align: center; color: #cbd5e1; margin: 0 0 28px; }
+        .card {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(45, 212, 191, 0.4);
+            border-radius: 16px;
+            padding: 16px 18px;
+            margin-bottom: 12px;
+            text-align: left;
+        }
+        .card h2 { margin: 0 0 6px; font-size: 1.05rem; color: #ccfbf1; }
+        .card p { margin: 0; color: #e2e8f0; line-height: 1.5; }
+        .row { display: flex; gap: 14px; align-items: flex-start; }
+        .num {
+            flex: 0 0 auto;
+            width: 34px; height: 34px;
+            border-radius: 50%;
+            display: grid; place-items: center;
+            font-weight: 800;
+            background: linear-gradient(135deg, #14b8a6, #7c3aed);
+        }
+        code {
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(168, 85, 247, 0.5);
+            color: #e9d5ff;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-family: Consolas, monospace;
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+        .tag {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            padding: 3px 9px;
+            border-radius: 999px;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+        .tag.soon { background: rgba(168, 85, 247, 0.25); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.6); }
+        .tag.date { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.6); }
+        .tag.ok { background: rgba(45, 212, 191, 0.2); color: #99f6e4; border: 1px solid rgba(45, 212, 191, 0.6); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+        .grid .card { margin-bottom: 0; }
+        .hint { text-align: center; color: #94a3b8; font-size: 0.85rem; margin-top: 24px; }
+        @media (max-width: 700px) { h1 { font-size: 1.8rem; } }
+        @media (prefers-reduced-motion: reduce) { h1 { animation: none; } .back, .nav a { transition: none; } }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="top">
+            <a class="back" href="index.html">← Startseite</a>
+            <div class="nav">
+                <a class="active" href="regeln.html">Regeln</a>
+                <a href="commands.html">Commands</a>
+                <a href="date.html">Date</a>
+                <a href="plugins.html">Plugins</a>
+            </div>
+        </div>
+        <h1>Regeln</h1>
+        <p class="sub">Damit es für alle fair und entspannt bleibt.</p>
+        <div class="card row"><div class="num">1</div><div><h2>Respekt</h2><p>Behandle alle Spieler freundlich. Beleidigungen, Mobbing und Hate Speech sind verboten.</p></div></div>
+        <div class="card row"><div class="num">2</div><div><h2>Kein Griefing</h2><p>Zerstöre oder verändere keine fremden Bauten und stehle nichts.</p></div></div>
+        <div class="card row"><div class="num">3</div><div><h2>Keine Cheats &amp; Hacks</h2><p>X-Ray, Fly, KillAura und andere unfaire Clients oder Mods sind nicht erlaubt.</p></div></div>
+        <div class="card row"><div class="num">4</div><div><h2>Kein Spam &amp; keine Werbung</h2><p>Keine Wiederholungen im Chat und keine Werbung für andere Server.</p></div></div>
+        <div class="card row"><div class="num">5</div><div><h2>Bugs melden</h2><p>Bugs nicht ausnutzen, sondern dem Team melden.</p></div></div>
+        <div class="card row"><div class="num">6</div><div><h2>Teamentscheidungen</h2><p>Anweisungen des Teams sind zu befolgen. Bei Problemen bitte freundlich im Ticket melden.</p></div></div>
+        <p class="hint">Inhalte sind Platzhalter – einfach anpassen.</p>
+    </div>
+</body>
+</html>
