@@ -71,6 +71,7 @@
 
         .bossbar-label.nether { color: #fca5a5; }
         .bossbar-label.end { color: #d8b4fe; }
+        .bossbar-label.opening { color: #99f6e4; }
 
         .bossbar-track {
             height: 14px;
@@ -105,6 +106,12 @@
             background: linear-gradient(90deg, #4c1d95, #a855f7, #e9d5ff);
             animation: pulseGlow 2.4s ease-in-out infinite;
             animation-delay: 0.35s;
+        }
+
+        .bossbar-fill.opening {
+            background: linear-gradient(90deg, #0f766e, #2dd4bf, #a855f7);
+            animation: pulseGlow 2.4s ease-in-out infinite;
+            animation-delay: 0.7s;
         }
 
         .bossbar-fill::after {
@@ -262,6 +269,13 @@
                 <span class="bossbar-pct" id="endPct">Soon</span>
             </div>
         </div>
+        <div class="bossbar">
+            <div class="bossbar-label opening">Server Eröffnung — wahrscheinlich am 8./9.1.2027</div>
+            <div class="bossbar-track">
+                <div class="bossbar-fill opening" id="openingBar"></div>
+                <span class="bossbar-pct" id="openingPct">8./9.1.2027</span>
+            </div>
+        </div>
     </div>
 
     <div id="mainContent">
@@ -288,8 +302,10 @@
             const dateEl = document.getElementById('date');
             const netherBar = document.getElementById('netherBar');
             const endBar = document.getElementById('endBar');
+            const openingBar = document.getElementById('openingBar');
             const netherPct = document.getElementById('netherPct');
             const endPct = document.getElementById('endPct');
+            const openingPct = document.getElementById('openingPct');
 
             const timeFmt = new Intl.DateTimeFormat('de-DE', {
                 timeZone: 'Europe/Berlin',
@@ -357,10 +373,12 @@
             function initBossbars() {
                 setBossbar(netherBar, netherPct, 0, '17.1.2027');
                 setBossbar(endBar, endPct, 0, 'Soon');
+                setBossbar(openingBar, openingPct, 0, '8./9.1.2027');
                 requestAnimationFrame(() => {
                     requestAnimationFrame(() => {
                         setBossbar(netherBar, netherPct, netherProgress(), '17.1.2027');
                         setBossbar(endBar, endPct, 12, 'Soon');
+                        setBossbar(openingBar, openingPct, 100, '8./9.1.2027');
                     });
                 });
             }
