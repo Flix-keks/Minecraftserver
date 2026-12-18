@@ -1,13 +1,16 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="FlixGames.net – Commands">
+    <meta name="description" content="FlixGames.net – Commands und ihre Erklärungen">
     <link rel="canonical" href="https://flixgames.net/commands.html">
     <title>Commands – FlixGames.net</title>
+
     <style>
         *, *::before, *::after { box-sizing: border-box; }
+
         body {
             margin: 0;
             min-height: 100vh;
@@ -20,8 +23,21 @@
             font-family: Arial, sans-serif;
             padding: 24px 16px 60px;
         }
-        .wrap { max-width: 1000px; margin: 0 auto; }
-        .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+
+        .wrap {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
         .back, .nav a {
             color: #fff;
             text-decoration: none;
@@ -33,9 +49,22 @@
             font-size: 0.9rem;
             transition: transform 0.18s ease, background-color 0.18s ease;
         }
-        .back:hover, .nav a:hover { background: linear-gradient(135deg, #14b8a6, #7c3aed); transform: translateY(-2px); }
-        .nav { display: flex; flex-wrap: wrap; gap: 8px; }
-        .nav a.active { background: linear-gradient(135deg, #14b8a6, #7c3aed); }
+
+        .back:hover, .nav a:hover {
+            background: linear-gradient(135deg, #14b8a6, #7c3aed);
+            transform: translateY(-2px);
+        }
+
+        .nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .nav a.active {
+            background: linear-gradient(135deg, #14b8a6, #7c3aed);
+        }
+
         h1 {
             margin: 0 0 8px;
             font-size: 2.4rem;
@@ -50,27 +79,64 @@
             color: transparent;
             animation: titleGlow 8s linear infinite;
         }
-        @keyframes titleGlow { from { background-position: 0% 50%; } to { background-position: 200% 50%; } }
-        .sub { text-align: center; color: #cbd5e1; margin: 0 0 28px; }
-        .card {
-            background: rgba(15, 23, 42, 0.8);
+
+        @keyframes titleGlow {
+            from { background-position: 0% 50%; }
+            to { background-position: 200% 50%; }
+        }
+
+        .sub {
+            text-align: center;
+            color: #cbd5e1;
+            margin: 0 0 28px;
+        }
+
+        .intro, .card {
+            background: rgba(15, 23, 42, 0.86);
             border: 1px solid rgba(45, 212, 191, 0.4);
             border-radius: 16px;
             padding: 16px 18px;
-            margin-bottom: 12px;
             text-align: left;
         }
-        .card h2 { margin: 0 0 6px; font-size: 1.05rem; color: #ccfbf1; }
-        .card p { margin: 0; color: #e2e8f0; line-height: 1.5; }
-        .row { display: flex; gap: 14px; align-items: flex-start; }
-        .num {
-            flex: 0 0 auto;
-            width: 34px; height: 34px;
-            border-radius: 50%;
-            display: grid; place-items: center;
-            font-weight: 800;
-            background: linear-gradient(135deg, #14b8a6, #7c3aed);
+
+        .intro {
+            margin-bottom: 22px;
+            color: #e2e8f0;
+            line-height: 1.55;
         }
+
+        .intro strong {
+            color: #99f6e4;
+        }
+
+        .section-title {
+            color: #ccfbf1;
+            font-size: 1.35rem;
+            margin: 28px 0 12px;
+        }
+
+        .card {
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            margin: 0 0 7px;
+            font-size: 1.05rem;
+            color: #ccfbf1;
+        }
+
+        .card p {
+            margin: 0;
+            color: #e2e8f0;
+            line-height: 1.55;
+        }
+
+        .card .usage {
+            margin-top: 9px;
+            color: #c4b5fd;
+            font-size: .9rem;
+        }
+
         code {
             background: rgba(0, 0, 0, 0.45);
             border: 1px solid rgba(168, 85, 247, 0.5);
@@ -79,49 +145,428 @@
             border-radius: 6px;
             font-family: Consolas, monospace;
             font-size: 0.95rem;
-            white-space: nowrap;
+            white-space: normal;
+            overflow-wrap: anywhere;
         }
+
         .tag {
             display: inline-block;
-            font-size: 0.72rem;
+            font-size: .7rem;
             font-weight: 800;
-            letter-spacing: 0.05em;
+            letter-spacing: .04em;
             text-transform: uppercase;
             padding: 3px 9px;
             border-radius: 999px;
-            margin-left: 8px;
+            margin-left: 7px;
             vertical-align: middle;
         }
-        .tag.soon { background: rgba(168, 85, 247, 0.25); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.6); }
-        .tag.date { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.6); }
-        .tag.ok { background: rgba(45, 212, 191, 0.2); color: #99f6e4; border: 1px solid rgba(45, 212, 191, 0.6); }
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
-        .grid .card { margin-bottom: 0; }
-        .hint { text-align: center; color: #94a3b8; font-size: 0.85rem; margin-top: 24px; }
-        @media (max-width: 700px) { h1 { font-size: 1.8rem; } }
-        @media (prefers-reduced-motion: reduce) { h1 { animation: none; } .back, .nav a { transition: none; } }
+
+        .tag.ok {
+            background: rgba(45, 212, 191, .2);
+            color: #99f6e4;
+            border: 1px solid rgba(45, 212, 191, .6);
+        }
+
+        .tag.info {
+            background: rgba(168, 85, 247, .2);
+            color: #e9d5ff;
+            border: 1px solid rgba(168, 85, 247, .6);
+        }
+
+        .tag.limit {
+            background: rgba(234, 179, 8, .15);
+            color: #fde68a;
+            border: 1px solid rgba(234, 179, 8, .5);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 12px;
+        }
+
+        .grid .card {
+            margin-bottom: 0;
+        }
+
+        .hint {
+            text-align: center;
+            color: #94a3b8;
+            font-size: .85rem;
+            margin-top: 24px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 700px) {
+            h1 { font-size: 1.8rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            h1 { animation: none; }
+            .back, .nav a { transition: none; }
+        }
     </style>
 </head>
+
 <body>
-    <div class="wrap">
-        <div class="top">
-            <a class="back" href="index.html">← Startseite</a>
-            <div class="nav">
-                <a href="regeln.html">Regeln</a>
-                <a class="active" href="commands.html">Commands</a>
-                <a href="date.html">Date</a>
-                <a href="plugins.html">Plugins</a>
-            </div>
+<div class="wrap">
+
+    <div class="top">
+        <a class="back" href="index.html">← Startseite</a>
+
+        <div class="nav">
+            <a href="regeln.html">Regeln</a>
+            <a class="active" href="commands.html">Commands</a>
+            <a href="date.html">Date</a>
+            <a href="plugins.html">Plugins</a>
         </div>
-        <h1>Commands</h1>
-        <p class="sub">Die wichtigsten Befehle auf dem Server.</p>
-        <div class="card"><h2><code>/spawn</code></h2><p>Teleportiert dich zum Spawn.</p></div>
-        <div class="card"><h2><code>/home</code></h2><p>Teleportiert dich zu deinem Home. Mit /sethome setzt du es.</p></div>
-        <div class="card"><h2><code>/tpa &lt;Spieler&gt;</code></h2><p>Schickt eine Teleport-Anfrage an einen Spieler.</p></div>
-        <div class="card"><h2><code>/msg &lt;Spieler&gt; &lt;Text&gt;</code></h2><p>Schreibt einem Spieler eine private Nachricht.</p></div>
-        <div class="card"><h2><code>/warp &lt;Name&gt;</code></h2><p>Teleportiert dich zu einem öffentlichen Warp.</p></div>
-        <div class="card"><h2><code>/rules</code></h2><p>Zeigt die Serverregeln im Chat an.</p></div>
-        <p class="hint">Inhalte sind Platzhalter – einfach anpassen.</p>
     </div>
+
+    <h1>Commands</h1>
+    <p class="sub">
+        Die Befehle und Funktionen auf FlixGames.
+    </p>
+
+    <div class="intro">
+        <strong>So liest du die Befehle:</strong>
+        Ersetze Angaben in eckigen Klammern durch den passenden Wert.
+
+        Beispiel:
+        Bei <code>/msg [Spieler] [Nachricht]</code>
+        setzt du den Spielernamen und danach deinen Text ein.
+
+        Die Berechtigungsliste zeigt, welche Funktionen freigeschaltet sind.
+        Nicht jeder Berechtigungseintrag ist selbst ein Chat-Befehl.
+    </div>
+
+    <!-- TELEPORT & HOMES -->
+
+    <h2 class="section-title">Teleport & Homes</h2>
+
+    <div class="grid">
+
+        <article class="card">
+            <h3>
+                <code>/spawn</code>
+                <span class="tag ok">Berechtigung vorhanden</span>
+            </h3>
+            <p>
+                Teleportiert dich zurück zum festgelegten Startpunkt
+                des Servers. Praktisch, wenn du dich verlaufen hast
+                oder schnell zum Spawn zurück möchtest.
+            </p>
+            <p class="usage">Benutzung: <code>/spawn</code></p>
+        </article>
+
+        <article class="card">
+            <h3>
+                <code>/home</code>
+                <span class="tag ok">Berechtigung vorhanden</span>
+            </h3>
+            <p>
+                Teleportiert dich zu einem zuvor gespeicherten Zuhause.
+                Ob mehrere Homes und ein Namensargument unterstützt
+                werden, hängt von der Serverkonfiguration ab.
+            </p>
+            <p class="usage">
+                Benutzung: <code>/home</code>
+                oder möglicherweise <code>/home [Name]</code>
+            </p>
+        </article>
+
+        <article class="card">
+            <h3>
+                <code>/sethome</code>
+                <span class="tag ok">Berechtigung vorhanden</span>
+            </h3>
+            <p>
+                Speichert deine aktuelle Position als Zuhause.
+                Danach kannst du mit <code>/home</code> dorthin
+                zurückkehren.
+            </p>
+            <p class="usage">Benutzung: <code>/sethome</code></p>
+        </article>
+
+        <article class="card">
+            <h3>
+                <code>/back</code>
+                <span class="tag ok">Berechtigung vorhanden</span>
+            </h3>
+            <p>
+                Bringt dich zu deiner vorherigen Position zurück,
+                sofern der Server diese Position gespeichert hat.
+                Je nach Konfiguration funktioniert das beispielsweise
+                nach einem Teleport oder nach dem Tod.
+            </p>
+            <p class="usage">Benutzung: <code>/back</code></p>
+        </article>
+
+        <article class="card">
+            <h3>
+                <code>/delhome [Name]</code>
+                <span class="tag limit">Befehl prüfen</span>
+            </h3>
+            <p>
+                Die Berechtigung <code>essentials.delhome</code>
+                deutet auf eine Funktion zum Löschen eines gespeicherten
+                Homes hin. Der genaue Befehlsname sollte mit
+                <code>/help</code> geprüft werden.
+            </p>
+            <p class="usage">
+                Mögliche Schreibweise:
+                <code>/delhome [Name]</code>
+            </p>
+        </article>
+
+        <article class="card">
+            <h3>
+                <code>/warp [Name]</code>
+                <span class="tag ok">Berechtigung vorhanden</span>
+            </h3>
+            <p>
+                Teleportiert dich zu einem öffentlichen Warp-Punkt,
+                der vom Serverteam eingerichtet wurde.
+                Der Name muss zu einem vorhandenen Warp passen.
+            </p>
+            <p class="usage">
+                Benutzung: <code>/warp [Name]</code>
+            </p>
+        </article>
+
+        <article class="card">
+            <h3>
+                <code>/waypoint</code>
+                <span class="tag limit">Befehl prüfen</span>
+            </h3>
+            <p>
+                Die Berechtigung <code>minecraft.command.waypoint</code>
+                zeigt, dass eine Waypoint-Funktion freigeschaltet
+                sein kann. Die genaue Syntax und mögliche Unterbefehle
+                gehen aus der Berechtigung nicht hervor.
+            </p>
+            <p class="usage">
+                Details mit <code>/help waypoint</code> prüfen.
+            </p>
+        </article>
+
+        <article class="card">
+            <h3>
+                <code>/tpa [Spieler]</code>
+                <span class="tag ok">Berechtigung vorhanden</span>
+            </h3>
+            <p>
+                Sendet einem anderen Spieler eine Teleport-Anfrage.
+                Wenn die Person zustimmt, wirst du zu ihr teleportiert.
+            </p>
+            <p class="usage">
+                Benutzung: <code>/tpa [Spieler]</code>
+            </p>
+        </article>
+
+        <article class="card">
+            <h3>
+                <code>/tpahere [Spieler]</code>
+                <span class="tag ok">Berechtigung vorhanden</span>
+            </h3>
+            <p>
+                Sendet einem Spieler eine Anfrage, sich zu deiner
+                Position teleportieren zu dürfen. Die andere Person
+                muss die Anfrage annehmen.
+            </p>
+            <p class="usage">
+                Benutzung: <code>/tpahere [Spieler]</code>
+            </p>
+        </article>
+
+        <article class="card">
+            <h3>
+                <code>/tpaccept</code>
+                <span class="tag ok">Berechtigung vorhanden</span>
+            </h3>
+            <p>
+                Nimmt eine eingehende Teleport-Anfrage an.
+                Danach wird die angefragte Teleportation ausgeführt,
+                sofern die Serverbedingungen erfüllt sind.
+            </p>
+            <p class="usage">Benutzung: <code>/tpaccept</code></p>
+        </article>
+
+    </div>
+
+    <!-- CHAT & SPIELER -->
+
+    <h2 class="section-title">Chat & Spieler</h2>
+
+    <div class="grid">
+
+        <article class="card">
+            <h3>
+                <code>/msg [Spieler] [Text]</code>
+                <span class="tag ok">Berechtigung vorhanden</span>
+            </h3>
+            <p>
+                Sendet eine private Nachricht an einen bestimmten
+                Spieler. Die Nachricht ist nicht als normale
+                öffentliche Chat-Nachricht gedacht.
+            </p>
+            <p class="usage">
+                Beispiel: <code>/msg Alex Hallo!</code>
+            </p>
+        </article>
+
+        <article class="card">
+            <h3>
+                <code>/me [Aktion]</code>
+                <span class="tag ok">Berechtigung vorhanden</span>
+            </h3>
+            <p>
+                Schreibt eine Aktionsnachricht im Chat.
+                Der Server stellt sie als Spieleraktion dar,
+                statt sie wie eine gewöhnliche Nachricht zu formatieren.
+            </p>
+            <p class="usage">
+                Beispiel: <code>/me winkt</code>
+            </p>
+        </article>
+
+        <article class="card">
+            <h3>
+                <code>/nick [Name]</code>
+                <span class="tag ok">Berechtigung vorhanden</span>
+            </h3>
+            <p>
+                Die Berechtigung <code>essentials.nickname</code>
+                weist auf eine Nickname-Funktion hin.
+                Damit kannst du möglicherweise einen angezeigten
+                Spitznamen setzen. Die genaue Syntax hängt
+                von der Serverkonfiguration ab.
+            </p>
+            <p class="usage">
+                Mögliche Schreibweise: <code>/nick [Name]</code>
+            </p>
+        </article>
+
+    </div>
+
+    <!-- ZEIT -->
+
+    <h2 class="section-title">Zeit</h2>
+
+    <div class="grid">
+
+        <article class="card">
+            <h3>
+                <code>/time</code>
+                <span class="tag ok">Berechtigung vorhanden</span>
+            </h3>
+            <p>
+                Die Berechtigung <code>minecraft.command.time</code>
+                gehört zum Minecraft-Zeitbefehl.
+                Je nach vergebenen Rechten kann damit die Weltzeit
+                abgefragt oder verändert werden.
+                Das Verändern der Zeit ist normalerweise eine
+                Team- oder Admin-Funktion.
+            </p>
+            <p class="usage">
+                Die genaue erlaubte Form hängt von deinen Rechten ab.
+            </p>
+        </article>
+
+    </div>
+
+    <!-- CARRYON -->
+
+    <h2 class="section-title">CarryOn</h2>
+
+    <div class="grid">
+
+        <article class="card">
+            <h3>
+                Blöcke und Kreaturen tragen
+                <span class="tag info">Plugin-Funktion</span>
+            </h3>
+            <p>
+                Die Berechtigungen <code>carryon</code> und
+                <code>carryon.use</code> gehören zum CarryOn-Plugin.
+                Sie erlauben die Trage-Funktion, sofern sie durch
+                die Serverkonfiguration freigeschaltet ist.
+                Normalerweise wird diese Funktion durch eine
+                Spielaktion und nicht durch einen Chat-Befehl verwendet.
+            </p>
+            <p class="usage">
+                Ein eigener Chat-Befehl ist durch die gezeigten
+                Berechtigungen nicht belegt.
+            </p>
+        </article>
+
+    </div>
+
+    <!-- VOICE CHAT -->
+
+    <h2 class="section-title">Voice Chat</h2>
+
+    <div class="grid">
+
+        <article class="card">
+            <h3>
+                Voice Chat verwenden
+                <span class="tag ok">Berechtigung vorhanden</span>
+            </h3>
+            <p>
+                <code>voicechat</code> ist eine allgemeine Berechtigung
+                für die Voice-Chat-Funktion. Sie ist selbst kein
+                Chat-Befehl. Die Sprachchat-Steuerung erfolgt
+                normalerweise über die Simple-Voice-Chat-Oberfläche
+                und die im Client eingestellten Tasten.
+            </p>
+        </article>
+
+        <article class="card">
+            <h3>
+                Voice-Chat-Gruppen
+                <span class="tag ok">Berechtigung vorhanden</span>
+            </h3>
+            <p>
+                <code>voicechat.groups</code> erlaubt die
+                Gruppenfunktion des Voice Chats, sofern sie
+                serverseitig aktiviert ist. Damit können Spieler
+                in einer separaten Sprachgruppe miteinander sprechen.
+            </p>
+        </article>
+
+        <article class="card">
+            <h3>
+                Voice Chat hören
+                <span class="tag ok">Berechtigung vorhanden</span>
+            </h3>
+            <p>
+                <code>voicechat.listen</code> erlaubt das Empfangen
+                beziehungsweise Hören von Voice-Chat-Audio.
+            </p>
+        </article>
+
+        <article class="card">
+            <h3>
+                Voice Chat sprechen
+                <span class="tag ok">Berechtigung vorhanden</span>
+            </h3>
+            <p>
+                <code>voicechat.speak</code> erlaubt das Senden
+                beziehungsweise Sprechen im Voice Chat.
+            </p>
+        </article>
+
+    </div>
+
+    <p class="hint">
+        Hinweis: Die grünen Markierungen bedeuten, dass der zugehörige
+        Berechtigungseintrag in deinem Screenshot vorkommt.
+        Gelbe Hinweise kennzeichnen Funktionen, deren exakter Befehl
+        aus dem Berechtigungsnamen allein nicht sicher hervorgeht.
+        Mit <code>/help</code> kannst du die auf dem Server tatsächlich
+        verfügbaren Befehle prüfen.
+    </p>
+
+</div>
 </body>
 </html>
