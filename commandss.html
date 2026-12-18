@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlixGames – Commands</title>
+<style>
+:root{--bg:#080d19;--panel:#111a2b;--panel2:#172338;--text:#e8eef8;--muted:#9aabc3;--mint:#99f6e4;--purple:#c4b5fd;--line:#26364d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#17243b 0,#080d19 55%);color:var(--text);font:16px/1.6 system-ui,Segoe UI,Arial,sans-serif}
+.wrap{max-width:1050px;margin:auto;padding:28px 20px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:42px}
+a{color:var(--mint);text-decoration:none}.nav{display:flex;gap:9px;flex-wrap:wrap}.nav a,.back{padding:9px 13px;border:1px solid var(--line);border-radius:12px;background:#111a2b}
+.nav a.active{border-color:#5eead4;background:#123039;color:var(--mint)}
+h1{font-size:clamp(2rem,6vw,3.3rem);line-height:1.1;margin:0;color:var(--mint)}.sub{color:var(--muted);margin:12px 0 25px}
+.notice{border:1px solid #66532b;background:#2b2414;color:#f6dfa3;border-radius:14px;padding:14px 16px;margin:22px 0 28px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.tools input,.tools select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit}.tools input{flex:1;min-width:220px}
+h2{font-size:1.25rem;color:var(--purple);margin:28px 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:13px}
+.card{background:linear-gradient(145deg,var(--panel),#0e1726);border:1px solid var(--line);border-radius:16px;padding:17px;min-width:0}
+.cmd{font:600 1rem ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--mint);overflow-wrap:anywhere}.desc{color:#d5deeb;margin:8px 0}.meta{font-size:.82rem;color:var(--muted)}
+.tag{display:inline-block;font-size:.72rem;border-radius:99px;padding:2px 8px;margin-top:8px;background:#26344a;color:#cbd5e1}.tag.guess{background:#493719;color:#f6dfa3}
+.empty{display:none;color:var(--muted);padding:20px;text-align:center}.foot{margin-top:35px;color:var(--muted);font-size:.88rem}
+@media(max-width:600px){.wrap{padding:20px 14px 45px}.top{margin-bottom:30px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <a class="back" href="index.html">← Startseite</a>
+  <nav class="nav"><a href="regeln.html">Regeln</a><a class="active" href="commands.html">Commands</a><a href="date.html">Date</a><a href="plugins.html">Plugins</a></nav>
+ </div>
+ <h1>⌘ Commands</h1>
+ <p class="sub">Die wichtigsten Befehle und ihre Funktionen auf FlixGames.</p>
+ <div class="notice"><strong>Wichtiger Hinweis:</strong> In der bereitgestellten Plugins-Seite stehen die installierten Plugins und ihre Funktionen, aber keine vollständigen Befehlslisten. Deshalb sind die folgenden Befehle eine praktische Orientierung: Befehlsnamen und Berechtigungen können auf dem Server abweichen. Nicht funktionierende Befehle bitte nicht als garantiert ansehen.</div>
+ <div class="tools">
+  <input id="search" type="search" placeholder="Command oder Funktion suchen …" aria-label="Commands durchsuchen">
+  <select id="category" aria-label="Kategorie wählen"><option value="all">Alle Kategorien</option><option value="home">Homes & Spawn</option><option value="tpa">Teleport</option><option value="player">Spieler</option><option value="admin">Admin & Rechte</option><option value="other">Weitere Plugins</option></select>
+ </div>
+
+ <h2>Homes & Spawn</h2><div class="grid">
+  <article class="card" data-cat="home"><div class="cmd">/spawn</div><p class="desc">Teleportiert dich zum Server-Spawn.</p><span class="tag guess">üblicher Befehl – prüfen</span></article>
+  <article class="card" data-cat="home"><div class="cmd">/sethome [Name]</div><p class="desc">Speichert deine aktuelle Position als Home.</p><span class="tag guess">üblicher Befehl – prüfen</span></article>
+  <article class="card" data-cat="home"><div class="cmd">/home [Name]</div><p class="desc">Teleportiert dich zu einem gespeicherten Home.</p><span class="tag guess">üblicher Befehl – prüfen</span></article>
+  <article class="card" data-cat="home"><div class="cmd">/delhome [Name]</div><p class="desc">Löscht ein gespeichertes Home.</p><span class="tag guess">üblicher Befehl – prüfen</span></article>
+  <article class="card" data-cat="home"><div class="cmd">/homes</div><p class="desc">Zeigt deine gespeicherten Homes an, falls vom Home-Plugin unterstützt.</p><span class="tag guess">möglicher Alias – prüfen</span></article>
+ </div>
+ <h2>Teleport-Anfragen</h2><div class="grid">
+  <article class="card" data-cat="tpa"><div class="cmd">/tpa [Spieler]</div><p class="desc">Sendet einem Spieler eine Teleport-Anfrage zu ihm.</p><span class="tag guess">üblicher Befehl – prüfen</span></article>
+  <article class="card" data-cat="tpa"><div class="cmd">/tpahere [Spieler]</div><p class="desc">Fragt an, ob sich ein Spieler zu dir teleportieren darf.</p><span class="tag guess">üblicher Befehl – prüfen</span></article>
+  <article class="card" data-cat="tpa"><div class="cmd">/tpaccept</div><p class="desc">Nimmt eine offene Teleport-Anfrage an.</p><span class="tag guess">üblicher Befehl – prüfen</span></article>
+  <article class="card" data-cat="tpa"><div class="cmd">/tpdeny</div><p class="desc">Lehnt eine offene Teleport-Anfrage ab.</p><span class="tag guess">üblicher Befehl – prüfen</span></article>
+ </div>
+ <h2>Spieler & Chat</h2><div class="grid">
+  <article class="card" data-cat="player"><div class="cmd">/msg [Spieler] [Nachricht]</div><p class="desc">Sendet einem Spieler eine private Nachricht.</p><span class="tag guess">Minecraft-Standard – prüfen</span></article>
+  <article class="card" data-cat="player"><div class="cmd">/reply [Nachricht]</div><p class="desc">Antwortet dem letzten privaten Chat-Kontakt.</p><span class="tag guess">Alias kann abweichen – prüfen</span></article>
+  <article class="card" data-cat="player"><div class="cmd">/bal</div><p class="desc">Kein Wirtschaftssystem ist in der Plugin-Liste erkennbar; dieser Befehl ist daher nicht bestätigt.</p><span class="tag">nicht bestätigt</span></article>
+ </div>
+ <h2>Admin & Rechte</h2><div class="grid">
+  <article class="card" data-cat="admin"><div class="cmd">/lp</div><p class="desc">LuckPerms-Hauptbefehl zur Verwaltung von Gruppen und Berechtigungen. Benötigt passende Rechte.</p><span class="tag guess">Plugin vorhanden, Syntax prüfen</span></article>
+  <article class="card" data-cat="admin"><div class="cmd">/plugins</div><p class="desc">Zeigt installierte Plugins an. Kann für normale Spieler gesperrt sein.</p><span class="tag guess">Server-/Rechteabhängig</span></article>
+  <article class="card" data-cat="admin"><div class="cmd">/plugman</div><p class="desc">PlugManX dient der Plugin-Verwaltung. Verwaltungsaktionen sind nur für berechtigte Teammitglieder gedacht.</p><span class="tag guess">Plugin vorhanden, Unterbefehle prüfen</span></article>
+ </div>
+ <h2>Weitere installierte Plugin-Funktionen</h2><div class="grid">
+  <article class="card" data-cat="other"><div class="cmd">AxGraves</div><p class="desc">Erstellt beim Tod ein Grab. Der konkrete Abruf- oder Verwaltungsbefehl ist aus der Plugin-Seite nicht ersichtlich.</p><span class="tag">kein Command belegt</span></article>
+  <article class="card" data-cat="other"><div class="cmd">server_waypoint</div><p class="desc">Stellt Waypoints bereit. Die genauen Befehle sind in der Plugin-Übersicht nicht angegeben.</p><span class="tag">kein Command belegt</span></article>
+  <article class="card" data-cat="other"><div class="cmd">calcmod</div><p class="desc">Rechner direkt im Chat. Der genaue Aufruf ist nicht angegeben.</p><span class="tag">kein Command belegt</span></article>
+  <article class="card" data-cat="other"><div class="cmd">call-your-dog</div><p class="desc">Kann Hunde zu dir rufen. Der genaue Befehl ist nicht angegeben.</p><span class="tag">kein Command belegt</span></article>
+  <article class="card" data-cat="other"><div class="cmd">SuperEnchants</div><p class="desc">Fügt zusätzliche Verzauberungen hinzu. Die Befehle sind nicht angegeben.</p><span class="tag">kein Command belegt</span></article>
+  <article class="card" data-cat="other"><div class="cmd">voicechat-bukkit</div><p class="desc">Stellt Simple Voice Chat bereit. Einrichtung und Tastenkürzel erfolgen je nach Client-Konfiguration.</p><span class="tag">kein Server-Command belegt</span></article>
+ </div>
+ <p id="empty" class="empty">Keine passenden Einträge gefunden.</p>
+ <p class="foot">Tipp: Mit der Suche kannst du Befehle und Funktionen filtern. Für eine garantiert vollständige und exakt richtige Liste werden die serverseitigen Plugin-Command-Informationen oder die Ausgabe von <code>/help</code> benötigt.</p>
+</div>
+<script>
+const search=document.getElementById('search'),category=document.getElementById('category'),cards=[...document.querySelectorAll('.card')],empty=document.getElementById('empty');
+function filter(){const q=search.value.toLowerCase().trim(),c=category.value;let shown=0;cards.forEach(card=>{const okText=card.innerText.toLowerCase().includes(q),okCat=c==='all'||card.dataset.cat===c;card.style.display=okText&&okCat?'':'none';if(okText&&okCat)shown++});document.querySelectorAll('h2').forEach(h=>{let n=h.nextElementSibling;h.style.display=n&&[...n.querySelectorAll('.card')].some(x=>x.style.display!=='none')?'':'none'});empty.style.display=shown?'none':'block'}
+search.addEventListener('input',filter);category.addEventListener('change',filter);
+</script>
+</body></html>
