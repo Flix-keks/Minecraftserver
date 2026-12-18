@@ -38,7 +38,6 @@
             inset: 0;
             background: linear-gradient(135deg, rgba(45, 212, 191, 0.12), transparent 45%, rgba(168, 85, 247, 0.15));
             pointer-events: none;
-            /* kein will-change hier – statischer Overlay */
         }
 
         /* ---------- Boss Bars ---------- */
@@ -46,13 +45,13 @@
             position: fixed;
             top: 18px;
             left: 50%;
-            transform: translate3d(-50%, 0, 0); /* GPU */
+            transform: translate3d(-50%, 0, 0);
             z-index: 20;
             display: flex;
             flex-direction: column;
             gap: 10px;
             width: min(520px, 92vw);
-            contain: layout style; /* Layout-Isolation */
+            contain: layout style;
         }
 
         .bossbar {
@@ -78,10 +77,10 @@
             border-radius: 4px;
             background: rgba(0, 0, 0, 0.55);
             border: 2px solid rgba(255, 255, 255, 0.25);
-            box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.4); /* weniger teure outer-shadows */
+            box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.4);
             overflow: hidden;
             position: relative;
-            transform: translateZ(0); /* eigener Layer */
+            transform: translateZ(0);
         }
 
         .bossbar-fill {
@@ -91,7 +90,6 @@
             transform: scaleX(0) translateZ(0);
             border-radius: 2px;
             position: relative;
-            /* nur transform + opacity animieren */
             transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: transform, opacity;
             backface-visibility: hidden;
@@ -122,7 +120,6 @@
             pointer-events: none;
         }
 
-        /* Nur opacity – compositing-freundlich, kein filter/brightness */
         @keyframes pulseGlow {
             0%, 100% { opacity: 0.86; }
             50% { opacity: 1; }
@@ -148,25 +145,24 @@
             z-index: 5;
         }
 
-        /* Titel: Hintergrundposition ist ok, aber seltener & ohne text-shadow-Animation */
         h1 {
             margin: 0;
             font-size: 3rem;
             font-weight: 900;
             letter-spacing: 2px;
             background: linear-gradient(90deg, #2dd4bf, #a855f7, #c084fc, #2dd4bf);
-            background-size: 200% 100%; /* kleiner = weniger Arbeit */
+            background-size: 200% 100%;
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
             color: transparent;
-            animation: titleGlow 8s linear infinite; /* linear = gleichmäßiger, weniger CPU-Spikes */
+            animation: titleGlow 8s linear infinite;
             will-change: background-position;
         }
 
         @keyframes titleGlow {
             from { background-position: 0% 50%; }
-            to   { background-position: 200% 50%; } /* durchlaufend, kein reverse-Ruckler */
+            to   { background-position: 200% 50%; }
         }
 
         .clock, .date {
@@ -179,7 +175,6 @@
             font-size: 1rem;
             font-weight: 700;
             letter-spacing: 0.5px;
-            /* statisch – keine Animation */
             transform: translateZ(0);
         }
 
@@ -204,7 +199,7 @@
             z-index: 5;
         }
 
-        .nav a {
+        .nav a, .nav button {
             color: #fff;
             text-decoration: none;
             padding: 12px 18px;
@@ -212,17 +207,19 @@
             background: rgba(15, 23, 42, 0.85);
             border: 1px solid rgba(45, 212, 191, 0.7);
             font-weight: bold;
-            /* nur transform animieren */
+            font-size: 1rem;
+            font-family: inherit;
+            cursor: pointer;
             transition: transform 0.18s ease, background-color 0.18s ease;
             transform: translateZ(0);
         }
 
-        .nav a:hover {
+        .nav a:hover, .nav button:hover {
             background: linear-gradient(135deg, #14b8a6, #7c3aed);
             transform: translate3d(0, -3px, 0) scale(1.03);
         }
 
-        .nav a:active {
+        .nav a:active, .nav button:active {
             transform: translate3d(0, -1px, 0) scale(1.01);
         }
 
@@ -233,21 +230,92 @@
             z-index: 5;
         }
 
+        /* ---------- Screenshot Modal ---------- */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.82);
+            backdrop-filter: blur(6px);
+            display: none;
+            place-items: center;
+            padding: 20px;
+            z-index: 50;
+        }
+
+        .modal-backdrop.open {
+            display: grid;
+        }
+
+        .modal {
+            width: min(760px, 95vw);
+            background: rgba(15, 23, 42, 0.96);
+            border: 1px solid rgba(45, 212, 191, 0.65);
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+            text-align: left;
+        }
+
+        .modal-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .modal-head h2 {
+            margin: 0;
+            font-size: 1.25rem;
+            color: #99f6e4;
+        }
+
+        .modal-close {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 999px;
+            width: 36px;
+            height: 36px;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .modal-close:hover {
+            background: rgba(239, 68, 68, 0.35);
+            border-color: rgba(239, 68, 68, 0.7);
+        }
+
+        .screenshot-card img {
+            width: 100%;
+            max-height: 60vh;
+            object-fit: contain;
+            border-radius: 12px;
+            border: 1px solid rgba(168, 85, 247, 0.45);
+            background: #020617;
+            display: block;
+        }
+
+        .screenshot-caption {
+            margin: 10px 0 0;
+            color: #cbd5e1;
+            font-size: 0.92rem;
+        }
+
         @media (max-width: 700px) {
             .clock, .date { font-size: 0.8rem; padding: 8px 10px; }
             h1 { font-size: 2.1rem; }
             .bossbars { top: 70px; }
         }
 
-        /* Bewegung reduzieren */
         @media (prefers-reduced-motion: reduce) {
             h1, .bossbar-fill {
                 animation: none !important;
             }
-            .bossbar-fill, .nav a {
+            .bossbar-fill, .nav a, .nav button {
                 transition: none !important;
             }
-            .nav a:hover {
+            .nav a:hover, .nav button:hover {
                 transform: none;
             }
         }
@@ -291,6 +359,20 @@
             <a href="commands.html">Commands</a>
             <a href="date.html">Date</a>
             <a href="plugins_mit_commands_button.html">Plugins</a>
+            <button type="button" id="screenshotsBtn">Screenshots</button>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="screenshotsModal" role="dialog" aria-modal="true" aria-labelledby="screenshotsTitle">
+        <div class="modal">
+            <div class="modal-head">
+                <h2 id="screenshotsTitle">Screenshots</h2>
+                <button type="button" class="modal-close" id="closeScreenshotsModal" aria-label="Schließen">&times;</button>
+            </div>
+            <div class="screenshot-card">
+                <img src="screenshots/lp-vanilla-op-disabled.png" alt="Server-Konsole: [LP] The vanilla OP system is disabled on this server.">
+                <p class="screenshot-caption">Konsolen-Meldung: <code>[LP] The vanilla OP system is disabled on this server.</code></p>
+            </div>
         </div>
     </div>
 
@@ -306,6 +388,27 @@
             const netherPct = document.getElementById('netherPct');
             const endPct = document.getElementById('endPct');
             const openingPct = document.getElementById('openingPct');
+
+            const screenshotsBtn = document.getElementById('screenshotsBtn');
+            const screenshotsModal = document.getElementById('screenshotsModal');
+            const closeScreenshotsModal = document.getElementById('closeScreenshotsModal');
+
+            function openScreenshots() {
+                screenshotsModal.classList.add('open');
+            }
+
+            function closeScreenshots() {
+                screenshotsModal.classList.remove('open');
+            }
+
+            screenshotsBtn.addEventListener('click', openScreenshots);
+            closeScreenshotsModal.addEventListener('click', closeScreenshots);
+            screenshotsModal.addEventListener('click', (e) => {
+                if (e.target === screenshotsModal) closeScreenshots();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeScreenshots();
+            });
 
             const timeFmt = new Intl.DateTimeFormat('de-DE', {
                 timeZone: 'Europe/Berlin',
@@ -356,8 +459,8 @@
                 const DAY = 86400000;
                 const now = new Date();
                 const today  = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-                const start  = new Date(2026, 11, 17);  // Startpunkt: 17.12.2026 (0 %)
-                const target = new Date(2027, 0, 17);   // Ziel: 17.01.2027 (100 %)
+                const start  = new Date(2026, 11, 17);
+                const target = new Date(2027, 0, 17);
                 const totalDays = Math.round((target - start) / DAY);
                 const daysDone  = Math.round((today - start) / DAY);
                 if (daysDone >= totalDays) return 100;
@@ -365,7 +468,6 @@
                 return Math.round((daysDone / totalDays) * 100);
             }
 
-            // Bar täglich neu berechnen (auch wenn die Seite offen bleibt)
             function refreshNether() {
                 setBossbar(netherBar, netherPct, netherProgress(), '17.1.2027');
             }
@@ -386,7 +488,7 @@
             document.addEventListener('visibilitychange', () => {
                 if (!document.hidden) { updateClock(); refreshNether(); }
             });
-            setInterval(refreshNether, 3600000); // stündlich prüfen
+            setInterval(refreshNether, 3600000);
 
             startClock();
             initBossbars();
