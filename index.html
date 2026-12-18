@@ -17,7 +17,6 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            /* Türkis / Schwarz / Lila */
             background:
                 radial-gradient(circle at 20% 10%, rgba(45, 212, 191, 0.35) 0%, transparent 40%),
                 radial-gradient(circle at 85% 80%, rgba(168, 85, 247, 0.4) 0%, transparent 45%),
@@ -35,6 +34,96 @@
             inset: 0;
             background: linear-gradient(135deg, rgba(45, 212, 191, 0.12), transparent 45%, rgba(168, 85, 247, 0.15));
             pointer-events: none;
+        }
+
+        /* Boss Bars oben Mitte */
+        .bossbars {
+            position: fixed;
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: min(520px, 92vw);
+        }
+
+        .bossbar {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .bossbar-label {
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .bossbar-label.nether { color: #fca5a5; }
+        .bossbar-label.end { color: #d8b4fe; }
+
+        .bossbar-track {
+            height: 14px;
+            border-radius: 4px;
+            background: rgba(0, 0, 0, 0.55);
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 0 12px rgba(0, 0, 0, 0.45), inset 0 0 8px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bossbar-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 2px;
+            transition: width 0.6s ease;
+            position: relative;
+        }
+
+        .bossbar-fill.nether {
+            background: linear-gradient(90deg, #7f1d1d, #ef4444, #fbbf24);
+            box-shadow: 0 0 10px rgba(239, 68, 68, 0.55);
+            animation: pulseNether 2.2s ease-in-out infinite;
+        }
+
+        .bossbar-fill.end {
+            background: linear-gradient(90deg, #4c1d95, #a855f7, #e9d5ff);
+            box-shadow: 0 0 10px rgba(168, 85, 247, 0.55);
+            animation: pulseEnd 2.2s ease-in-out infinite;
+        }
+
+        .bossbar-fill::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(255,255,255,0.25), transparent 55%);
+            pointer-events: none;
+        }
+
+        @keyframes pulseNether {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.15); }
+        }
+
+        @keyframes pulseEnd {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.18); }
+        }
+
+        .bossbar-pct {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 1px 3px #000;
+            z-index: 2;
         }
 
         .title-container {
@@ -130,9 +219,33 @@
             align-items: center;
             z-index: 5;
         }
+
+        @media (max-width: 700px) {
+            .clock, .date { font-size: 0.8rem; padding: 8px 10px; }
+            h1 { font-size: 2.1rem; }
+            .bossbars { top: 70px; }
+        }
     </style>
 </head>
 <body>
+    <!-- Boss Bars oben Mitte -->
+    <div class="bossbars">
+        <div class="bossbar">
+            <div class="bossbar-label nether">Nether Eröffnung</div>
+            <div class="bossbar-track">
+                <div class="bossbar-fill nether" id="netherBar" style="width: 62%;"></div>
+                <span class="bossbar-pct" id="netherPct">62%</span>
+            </div>
+        </div>
+        <div class="bossbar">
+            <div class="bossbar-label end">End Eröffnung</div>
+            <div class="bossbar-track">
+                <div class="bossbar-fill end" id="endBar" style="width: 28%;"></div>
+                <span class="bossbar-pct" id="endPct">28%</span>
+            </div>
+        </div>
+    </div>
+
     <div id="mainContent">
         <div id="clock" class="clock" aria-live="polite"></div>
         <div id="date" class="date" aria-live="polite"></div>
@@ -173,6 +286,16 @@
 
         updateClock();
         setInterval(updateClock, 1000);
+
+        /* Bossbar-Werte hier anpassen (0-100) */
+        function setBossbar(barId, pctId, value) {
+            const v = Math.max(0, Math.min(100, Number(value) || 0));
+            document.getElementById(barId).style.width = v + '%';
+            document.getElementById(pctId).textContent = v + '%';
+        }
+
+        setBossbar('netherBar', 'netherPct', 62);
+        setBossbar('endBar', 'endPct', 28);
     </script>
 </body>
 </html>
