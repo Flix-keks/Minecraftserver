@@ -59,28 +59,19 @@
             padding: 16px 18px;
             margin-bottom: 12px;
             text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
         }
-        .card h2 { margin: 0 0 6px; font-size: 1.05rem; color: #ccfbf1; }
-        .card p { margin: 0; color: #e2e8f0; line-height: 1.5; }
-        .row { display: flex; gap: 14px; align-items: flex-start; }
-        .num {
-            flex: 0 0 auto;
-            width: 34px; height: 34px;
-            border-radius: 50%;
-            display: grid; place-items: center;
-            font-weight: 800;
-            background: linear-gradient(135deg, #14b8a6, #7c3aed);
+        .card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
         }
-        code {
-            background: rgba(0, 0, 0, 0.45);
-            border: 1px solid rgba(168, 85, 247, 0.5);
-            color: #e9d5ff;
-            padding: 3px 8px;
-            border-radius: 6px;
-            font-family: Consolas, monospace;
-            font-size: 0.95rem;
-            white-space: nowrap;
-        }
+        .card h2 { margin: 0 0 6px; font-size: 1.05rem; color: #ccfbf1; line-height: 1.3; }
+        .card p { margin: 0; color: #e2e8f0; line-height: 1.5; font-size: 0.92rem; }
         .tag {
             display: inline-block;
             font-size: 0.72rem;
@@ -89,17 +80,94 @@
             text-transform: uppercase;
             padding: 3px 9px;
             border-radius: 999px;
-            margin-left: 8px;
+            margin-left: 6px;
             vertical-align: middle;
         }
-        .tag.soon { background: rgba(168, 85, 247, 0.25); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.6); }
-        .tag.date { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.6); }
         .tag.ok { background: rgba(45, 212, 191, 0.2); color: #99f6e4; border: 1px solid rgba(45, 212, 191, 0.6); }
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
         .grid .card { margin-bottom: 0; }
+
+        /* Info-Button */
+        .info-btn {
+            flex: 0 0 auto;
+            cursor: pointer;
+            color: #fff;
+            background: rgba(124, 58, 237, 0.25);
+            border: 1px solid rgba(168, 85, 247, 0.65);
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+            align-self: flex-start;
+        }
+        .info-btn:hover {
+            background: linear-gradient(135deg, #14b8a6, #7c3aed);
+            border-color: transparent;
+            transform: translateY(-1px);
+        }
+
+        /* Modal / Popup */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.78);
+            backdrop-filter: blur(6px);
+            display: none;
+            place-items: center;
+            padding: 16px;
+            z-index: 1000;
+        }
+        .modal-backdrop.open { display: grid; }
+        .modal {
+            width: 100%;
+            max-width: 520px;
+            background: #0f172a;
+            border: 1px solid rgba(45, 212, 191, 0.6);
+            border-radius: 20px;
+            padding: 22px 24px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+            animation: popIn 0.18s ease;
+        }
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .modal-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .modal-title {
+            margin: 0;
+            font-size: 1.3rem;
+            color: #99f6e4;
+        }
+        .modal-close {
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            font-weight: bold;
+            line-height: 1;
+        }
+        .modal-close:hover { background: rgba(239, 68, 68, 0.35); border-color: rgba(239, 68, 68, 0.7); }
+        .modal-body {
+            margin: 0;
+            color: #e2e8f0;
+            line-height: 1.6;
+            font-size: 0.96rem;
+        }
+
         .hint { text-align: center; color: #94a3b8; font-size: 0.85rem; margin-top: 24px; }
         @media (max-width: 700px) { h1 { font-size: 1.8rem; } }
-        @media (prefers-reduced-motion: reduce) { h1 { animation: none; } .back, .nav a { transition: none; } }
+        @media (prefers-reduced-motion: reduce) { h1 { animation: none; } .back, .nav a, .info-btn { transition: none; } }
     </style>
 </head>
 <body>
@@ -115,53 +183,141 @@
         </div>
         <h1>Plugins</h1>
         <p class="sub">Diese Plugins laufen auf dem Server.</p>
-        <p class="sub" style="margin-top:-12px">43 Plugins installiert</p>
-        <div class="grid">
-            <div class="card"><h2>AntiXray <span class="tag ok">v4.4.0</span></h2><p>Schutz vor X-Ray.</p></div>
-            <div class="card"><h2>AxGraves <span class="tag ok">v1.34.0</span></h2><p>Gräber beim Tod.</p></div>
-            <div class="card"><h2>AxiomPaper <span class="tag ok">v6.0.1</span></h2><p>Server-Support für Axiom.</p></div>
-            <div class="card"><h2>calcmod <span class="tag ok">v1.6.0</span></h2></div>
-            <div class="card"><h2>call-your-dog <span class="tag ok">v2.2.2</span></h2></div>
-            <div class="card"><h2>Carpet-Fake-Players <span class="tag ok">v1.0.0</span></h2><p>Fake-Spieler.</p></div>
-            <div class="card"><h2>CarryOnPaper <span class="tag ok">v1.0.2</span></h2><p>Blöcke und Mobs tragen.</p></div>
-            <div class="card"><h2>Chunky <span class="tag ok">v1.5.120</span></h2><p>Chunks vorgenerieren.</p></div>
-            <div class="card"><h2>ClearLag <span class="tag ok">v2.0.3</span></h2><p>Entfernt Items und Mobs gegen Lag.</p></div>
-            <div class="card"><h2>CombatLog <span class="tag ok">v1.21</span></h2><p>Schutz vor Combat-Logging.</p></div>
-            <div class="card"><h2>CrazyCrates <span class="tag ok">v26.1.2</span></h2><p>Crates und Belohnungen.</p></div>
-            <div class="card"><h2>custom-join-messages <span class="tag ok">v17.12.0</span></h2><p>Eigene Join- und Quit-Nachrichten.</p></div>
-            <div class="card"><h2>customcrafting <span class="tag ok">v5.0-alpha.5</span></h2><p>Eigene Crafting-Rezepte.</p></div>
-            <div class="card"><h2>cutter <span class="tag ok">v3.2.0</span></h2></div>
-            <div class="card"><h2>Geyser-Spigot </h2><p>Bedrock-Spieler können beitreten.</p></div>
-            <div class="card"><h2>headdrop <span class="tag ok">v3.1.0</span></h2><p>Köpfe von Spielern und Mobs droppen.</p></div>
-            <div class="card"><h2>legacyfreecam <span class="tag ok">v2.0.0</span></h2><p>Freecam.</p></div>
-            <div class="card"><h2>lib-5555ff <span class="tag ok">v1.4.1</span></h2><p>Bibliothek für andere Plugins.</p></div>
-            <div class="card"><h2>lod-server-support <span class="tag ok">v0.24.1</span></h2><p>LOD-Unterstützung für Distant Horizons.</p></div>
-            <div class="card"><h2>LuckPerms <span class="tag ok">v5.5.95</span></h2><p>Rechte- und Rangverwaltung.</p></div>
-            <div class="card"><h2>modern-essentials <span class="tag ok">v0.9.0</span></h2><p>Grundbefehle.</p></div>
-            <div class="card"><h2>NeoAntiXray <span class="tag ok">v5.0</span></h2><p>Schutz vor X-Ray.</p></div>
-            <div class="card"><h2>no-creeper-grief <span class="tag ok">v1.3.1</span></h2><p>Creeper zerstören keine Blöcke.</p></div>
-            <div class="card"><h2>NoDim <span class="tag ok">v1.3.1</span></h2><p>Dimensionen sperren.</p></div>
-            <div class="card"><h2>OnePlayerSleep <span class="tag ok">v4.1.0</span></h2><p>Ein Spieler reicht zum Schlafen.</p></div>
-            <div class="card"><h2>PlugManX <span class="tag ok">v3.2.1</span></h2><p>Plugins im Spiel verwalten.</p></div>
-            <div class="card"><h2>scafall <span class="tag ok">v1.0-alpha.3.0</span></h2></div>
-            <div class="card"><h2>server_waypoint <span class="tag ok">v4.1.1</span></h2><p>Waypoints.</p></div>
-            <div class="card"><h2>sethome <span class="tag ok">v6.3</span></h2><p>Homes setzen.</p></div>
-            <div class="card"><h2>SetHome_GUI <span class="tag ok">v3.0.7</span></h2><p>Home-Menü (GUI).</p></div>
-            <div class="card"><h2>simpletpa <span class="tag ok">v1.8.3</span></h2><p>Teleport-Anfragen (TPA).</p></div>
-            <div class="card"><h2>simply-luckperms <span class="tag ok">v1.5.0</span></h2><p>Vereinfachte LuckPerms-Verwaltung.</p></div>
-            <div class="card"><h2>Spawn <span class="tag ok">v2.4.4</span></h2><p>Spawn-Befehle.</p></div>
-            <div class="card"><h2>StringDupersReturn <span class="tag ok">v1.0.15</span></h2></div>
-            <div class="card"><h2>SuperEnchants <span class="tag ok">v5.0.2</span></h2><p>Zusätzliche Verzauberungen.</p></div>
-            <div class="card"><h2>TAB <span class="tag ok">v6.3.0</span></h2><p>Tablist, Nametags und Scoreboard.</p></div>
-            <div class="card"><h2>TabListPing <span class="tag ok">v2.03</span></h2><p>Ping in der Tablist.</p></div>
-            <div class="card"><h2>TakeItOutPlugin <span class="tag ok">v1.15</span></h2></div>
-            <div class="card"><h2>ViaBackwards <span class="tag ok">v5.13.2</span></h2><p>Ältere Client-Versionen erlauben.</p></div>
-            <div class="card"><h2>ViaVersion <span class="tag ok">v5.13.3</span></h2><p>Neuere Client-Versionen erlauben.</p></div>
-            <div class="card"><h2>voicechat-bukkit <span class="tag ok">v2.6.28</span></h2><p>Simple Voice Chat.</p></div>
-            <div class="card"><h2>voicechat-discord-paper <span class="tag ok">v3.2.2</span></h2><p>Voice Chat über Discord.</p></div>
-            <div class="card"><h2>voxy-server-side </h2><p>Server-Support für Voxy.</p></div>
+        <p class="sub" style="margin-top:-12px">43 Plugins installiert – klicke auf „Erklärung“, um Details zu sehen.</p>
+
+        <div class="grid" id="plugin-grid">
+            <div class="card"><div><div class="card-head"><h2>AntiXray <span class="tag ok">v4.4.0</span></h2><button class="info-btn" data-plugin="AntiXray">Erklärung</button></div><p>Schutz vor X-Ray.</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>AxGraves <span class="tag ok">v1.34.0</span></h2><button class="info-btn" data-plugin="AxGraves">Erklärung</button></div><p>Gräber beim Tod.</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>AxiomPaper <span class="tag ok">v6.0.1</span></h2><button class="info-btn" data-plugin="AxiomPaper">Erklärung</button></div><p>Server-Support für Axiom.</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>calcmod <span class="tag ok">v1.6.0</span></h2><button class="info-btn" data-plugin="calcmod">Erklärung</button></div><p>Rechner direkt im Chat.</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>call-your-dog <span class="tag ok">v2.2.2</span></h2><button class="info-btn" data-plugin="call-your-dog">Erklärung</button></div><p>Hunde zu dir rufen.</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>Carpet-Fake-Players <span class="tag ok">v1.0.0</span></h2><button class="info-btn" data-plugin="Carpet-Fake-Players">Erklärung</button></div><p>Fake-Spieler.</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>CarryOnPaper <span class="tag ok">v1.0.2</span></h2><button class="info-btn" data-plugin="CarryOnPaper">Erklärung</button></div><p>Blöcke und Mobs tragen.</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>Chunky <span class="tag ok">v1.5.120</span></h2><button class="info-btn" data-plugin="Chunky">Erklärung</button></div><p>Chunks vorgenerieren.</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>ClearLag <span class="tag ok">v2.0.3</span></h2><button class="info-btn" data-plugin="ClearLag">Erklärung</button></div><p>Entfernt Items und Mobs gegen Lag.</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>CombatLog <span class="tag ok">v1.21</span></h2><button class="info-btn" data-plugin="CombatLog">Erklärung</button></div><p>Schutz vor Combat-Logging.</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>CrazyCrates <span class="tag ok">v26.1.2</span></h2><button class="info-btn" data-plugin="CrazyCrates">Erklärung</button></div><p>Crates und Belohnungen.</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>custom-join-messages <span class="tag ok">v17.12.0</span></h2><button class="info-btn" data-plugin="custom-join-messages">Erklärung</button></div><p>Eigene Join- und Quit-Nachrichten.</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>customcrafting <span class="tag ok">v5.0-alpha.5</span></h2><button class="info-btn" data-plugin="customcrafting">Erklärung</button></div><p>Eigene Crafting-Rezepte.</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>cutter <span class="tag ok">v3.2.0</span></h2><button class="info-btn" data-plugin="cutter">Erklärung</button></div><p>Erweiterte Steinsägen-Rezepte.</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>Geyser-Spigot</h2><button class="info-btn" data-plugin="Geyser-Spigot">Erklärung</button></div><p>Bedrock-Spieler können beitreten.</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>headdrop <span class="tag ok">v3.1.0</span></h2><button class="info-btn" data-plugin="headdrop">Erklärung</button></div><p>Köpfe von Spielern und Mobs droppen.</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>legacyfreecam <span class="tag ok">v2.0.0</span></h2><button class="info-btn" data-plugin="legacyfreecam">Erklärung</button></div><p>Freecam.</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>lib-5555ff <span class="tag ok">v1.4.1</span></h2><button class="info-btn" data-plugin="lib-5555ff">Erklärung</button></div><p>Bibliothek für andere Plugins.</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>lod-server-support <span class="tag ok">v0.24.1</span></h2><button class="info-btn" data-plugin="lod-server-support">Erklärung</button></div><p>LOD-Unterstützung für Distant Horizons.</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>LuckPerms <span class="tag ok">v5.5.95</span></h2><button class="info-btn" data-plugin="LuckPerms">Erklärung</button></div><p>Rechte- und Rangverwaltung.</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>modern-essentials <span class="tag ok">v0.9.0</span></h2><button class="info-btn" data-plugin="modern-essentials">Erklärung</button></div><p>Grundbefehle.</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>NeoAntiXray <span class="tag ok">v5.0</span></h2><button class="info-btn" data-plugin="NeoAntiXray">Erklärung</button></div><p>Schutz vor X-Ray.</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>no-creeper-grief <span class="tag ok">v1.3.1</span></h2><button class="info-btn" data-plugin="no-creeper-grief">Erklärung</button></div><p>Creeper zerstören keine Blöcke.</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>NoDim <span class="tag ok">v1.3.1</span></h2><button class="info-btn" data-plugin="NoDim">Erklärung</button></div><p>Dimensionen sperren.</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>OnePlayerSleep <span class="tag ok">v4.1.0</span></h2><button class="info-btn" data-plugin="OnePlayerSleep">Erklärung</button></div><p>Ein Spieler reicht zum Schlafen.</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>PlugManX <span class="tag ok">v3.2.1</span></h2><button class="info-btn" data-plugin="PlugManX">Erklärung</button></div><p>Plugins im Spiel verwalten.</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>scafall <span class="tag ok">v1.0-alpha.3.0</span></h2><button class="info-btn" data-plugin="scafall">Erklärung</button></div><p>Hilfsplugin für Bau- und Gerüstfunktionen.</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>server_waypoint <span class="tag ok">v4.1.1</span></h2><button class="info-btn" data-plugin="server_waypoint">Erklärung</button></div><p>Waypoints.</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>sethome <span class="tag ok">v6.3</span></h2><button class="info-btn" data-plugin="sethome">Erklärung</button></div><p>Homes setzen.</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>SetHome_GUI <span class="tag ok">v3.0.7</span></h2><button class="info-btn" data-plugin="SetHome_GUI">Erklärung</button></div><p>Home-Menü (GUI).</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>simpletpa <span class="tag ok">v1.8.3</span></h2><button class="info-btn" data-plugin="simpletpa">Erklärung</button></div><p>Teleport-Anfragen (TPA).</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>simply-luckperms <span class="tag ok">v1.5.0</span></h2><button class="info-btn" data-plugin="simply-luckperms">Erklärung</button></div><p>Vereinfachte LuckPerms-Verwaltung.</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>Spawn <span class="tag ok">v2.4.4</span></h2><button class="info-btn" data-plugin="Spawn">Erklärung</button></div><p>Spawn-Befehle.</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>StringDupersReturn <span class="tag ok">v1.0.15</span></h2><button class="info-btn" data-plugin="StringDupersReturn">Erklärung</button></div><p>Faden-Farmen wieder möglich.</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>SuperEnchants <span class="tag ok">v5.0.2</span></h2><button class="info-btn" data-plugin="SuperEnchants">Erklärung</button></div><p>Zusätzliche Verzauberungen.</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>TAB <span class="tag ok">v6.3.0</span></h2><button class="info-btn" data-plugin="TAB">Erklärung</button></div><p>Tablist, Nametags und Scoreboard.</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>TabListPing <span class="tag ok">v2.03</span></h2><button class="info-btn" data-plugin="TabListPing">Erklärung</button></div><p>Ping in der Tablist.</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>TakeItOutPlugin <span class="tag ok">v1.15</span></h2><button class="info-btn" data-plugin="TakeItOutPlugin">Erklärung</button></div><p>Items direkt aus Containern nehmen/verwalten.</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>ViaBackwards <span class="tag ok">v5.13.2</span></h2><button class="info-btn" data-plugin="ViaBackwards">Erklärung</button></div><p>Ältere Client-Versionen erlauben.</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>ViaVersion <span class="tag ok">v5.13.3</span></h2><button class="info-btn" data-plugin="ViaVersion">Erklärung</button></div><p>Neuere Client-Versionen erlauben.</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>voicechat-bukkit <span class="tag ok">v2.6.28</span></h2><button class="info-btn" data-plugin="voicechat-bukkit">Erklärung</button></div><p>Simple Voice Chat.</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>voicechat-discord-paper <span class="tag ok">v3.2.2</span></h2><button class="info-btn" data-plugin="voicechat-discord-paper">Erklärung</button></div><p>Voice Chat über Discord.</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>voxy-server-side</h2><button class="info-btn" data-plugin="voxy-server-side">Erklärung</button></div><p>Server-Support für Voxy.</p></div></div>
         </div>
+
         <p class="hint">Inhalte sind Platzhalter – einfach anpassen.</p>
     </div>
+
+    <!-- Popup-Fenster für die Plugin-Erklärungen -->
+    <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal">
+            <div class="modal-top">
+                <h2 class="modal-title" id="modal-title">Plugin</h2>
+                <button class="modal-close" id="modal-close" aria-label="Schließen">&times;</button>
+            </div>
+            <p class="modal-body" id="modal-body"></p>
+        </div>
+    </div>
+
+    <script>
+        const pluginDescriptions = {
+            "AntiXray": "Verhindert, dass Spieler mit X-Ray-Mods oder Texture Packs Erze durch Wände sehen können, indem unsichtbare Blöcke versteckt oder verfälscht an den Client gesendet werden.",
+            "AxGraves": "Erstellt beim Tod eines Spielers ein Grab mit allen verlorenen Items, sodass nichts verschwindet oder von anderen sofort aufgesammelt wird.",
+            "AxiomPaper": "Bietet die serverseitige Unterstützung für die Bau-Mod Axiom, damit autorisierte Spieler komplexe Bauwerke schneller und komfortabler erstellen können.",
+            "calcmod": "Erlaubt es Spielern, Rechenaufgaben und Umrechnungen (z. B. Nether-Koordinaten) direkt im Minecraft-Chat auszurechnen.",
+            "call-your-dog": "Ermöglicht es dir, deine gezähmten Hunde zu dir zu rufen oder zu teleportieren, falls sie verloren gegangen oder weit entfernt sind.",
+            "Carpet-Fake-Players": "Erlaubt das Spawnen von sogenannten Fake-Spielern (Bots), die zum Beispiel Chunks geladen halten oder Farmen für dich betreiben können.",
+            "CarryOnPaper": "Damit kannst du Kisten, Öfen und sogar kleinere Mobs mit leeren Händen (Shift + Rechtsklick) aufheben, herumtragen und an einer anderen Stelle absetzen.",
+            "Chunky": "Generiert die Minecraft-Welt im Voraus (Pre-Generation), damit es beim Erkunden durch Spieler deutlich weniger Lags gibt.",
+            "ClearLag": "Löscht in regelmäßigen Abständen herumliegende Items und überschüssige Mobs, um die Server-Performance stabil und lagfrei zu halten.",
+            "CombatLog": "Verhindert, dass sich Spieler mitten in einem PvP-Kampf ausloggen, um dem Tod zu entkommen. Wer im Kampf das Spiel verlässt, wird bestraft oder verliert seine Items.",
+            "CrazyCrates": "Fügt Belohnungskisten (Crates) hinzu, die mit Schlüsseln geöffnet werden können, um zufällige Items, Ränge oder andere Preise zu gewinnen.",
+            "custom-join-messages": "Ermöglicht eigene, individuell gestaltete Nachrichten im Chat, wenn Spieler dem Server beitreten oder ihn verlassen.",
+            "customcrafting": "Fügt benutzerdefinierte Crafting-Rezepte hinzu, sodass Gegenstände auf neue Arten hergestellt werden können.",
+            "cutter": "Erweitert die Funktionen der Steinsäge (Stonecutter), sodass beispielsweise auch Holzblöcke oder weitere Materialien direkt verarbeitet werden können.",
+            "Geyser-Spigot": "Ermöglicht Crossplay: Spieler mit der Minecraft Bedrock Edition (Handy, Konsole, Windows) können problemlos auf diesem Java-Server mitspielen.",
+            "headdrop": "Sorgt dafür, dass besiegte Spieler und Mobs mit einer gewissen Chance ihren Kopf als Deko- oder Sammelobjekt fallen lassen.",
+            "legacyfreecam": "Bietet eine serverseitig verwaltete Freecam-Funktion, mit der du deine Kamera frei bewegen kannst, ohne deinen Charakter zu bewegen.",
+            "lib-5555ff": "Eine technische Bibliothek (API), die selbst keine direkten Spieler-Befehle bietet, aber von anderen installierten Plugins benötigt wird.",
+            "lod-server-support": "Unterstützt die Mod Distant Horizons auf Serverseite, sodass weit entfernte Landschaften (Level of Detail) flüssig und mit hoher Sichtweite geladen werden.",
+            "LuckPerms": "Das zentrale Rechte- und Rangsystem des Servers. Es legt fest, welche Gruppen und Spieler welche Befehle nutzen dürfen.",
+            "modern-essentials": "Stellt nützliche Grundbefehle für den Server-Alltag bereit (z. B. Teleportation, Nachrichten oder Admin-Tools).",
+            "NeoAntiXray": "Ein zusätzliches bzw. modernes Anti-X-Ray-System, das unfaire Erzabbaumethoden erkennt und blockiert.",
+            "no-creeper-grief": "Sorgt dafür, dass Creeper-Explosionen zwar noch Schaden an Spielern machen, aber keine Blöcke oder Gebäude in der Welt zerstören.",
+            "NoDim": "Erlaubt es dem Server-Team, bestimmte Dimensionen (wie den Nether oder das End) zeitweise oder dauerhaft zu sperren.",
+            "OnePlayerSleep": "Sobald sich ein einziger Spieler ins Bett legt, wird die Nacht übersprungen – es müssen nicht alle Online-Spieler gleichzeitig schlafen.",
+            "PlugManX": "Ein Admin-Tool, mit dem Plugins direkt im laufenden Betrieb geladen, entladen oder neu gestartet werden können, ohne den Server neu zu starten.",
+            "scafall": "Bietet zusätzliche Hilfsfunktionen rund um Gerüste und Bauen im Spiel.",
+            "server_waypoint": "Ermöglicht das Setzen und Verwalten von Wegpunkten auf dem Server, um wichtige Orte schnell wiederzufinden.",
+            "sethome": "Damit kannst du dir persönliche Home-Punkte speichern und dich jederzeit mit einem Befehl dorthin zurückteleportieren.",
+            "SetHome_GUI": "Ergänzt das Home-System um ein übersichtliches grafisches Menü (GUI), in dem du deine gespeicherten Homes einfach anklicken kannst.",
+            "simpletpa": "Ermöglicht Teleport-Anfragen (/tpa) an andere Spieler, die diese annehmen oder ablehnen können.",
+            "simply-luckperms": "Vereinfacht die Verwaltung von Rängen und Berechtigungen in LuckPerms durch übersichtliche Hilfsbefehle.",
+            "Spawn": "Stellt Befehle rund um den Server-Spawn bereit, sodass sich Spieler jederzeit zum Startpunkt zurückteleportieren können.",
+            "StringDupersReturn": "Stellt das bekannte Verhalten für Faden-Duper (String-Farmen) wieder her, das in neueren Minecraft-Versionen gepatcht wurde.",
+            "SuperEnchants": "Fügt dem Spiel neue und stärkere Verzauberungen für Werkzeuge, Waffen und Rüstungen hinzu.",
+            "TAB": "Gestaltet die Spielerliste (Tablist), die Nametags über den Köpfen sowie das Scoreboard an der Seite individuell mit Farben und Infos.",
+            "TabListPing": "Zeigt den aktuellen Ping (Verbindungsqualität in ms) jedes Spielers direkt in der Tablist an.",
+            "TakeItOutPlugin": "Erlaubt das schnelle Entnehmen und Verwalten von Items aus Behältern oder Shulker-Kisten.",
+            "ViaBackwards": "Erlaubt es Spielern mit älteren Minecraft-Versionen, trotzdem auf dem Server zu spielen.",
+            "ViaVersion": "Erlaubt es Spielern mit neueren Minecraft-Versionen, dem Server beizutreten, auch wenn dieser auf einer etwas älteren Version läuft.",
+            "voicechat-bukkit": "Aktiviert den Simple Voice Chat (Proximity Chat), sodass du mit Spielern in deiner Nähe direkt über dein Mikrofon sprechen kannst.",
+            "voicechat-discord-paper": "Verbindet den Ingame-Voice-Chat mit Discord, sodass auch Spieler ohne installierte Mod (z. B. Bedrock-Spieler) am Voice Chat teilnehmen können.",
+            "voxy-server-side": "Stellt die serverseitige Unterstützung für die Voxy-Mod bereit, um extrem hohe Sichtweiten mit guter Performance zu ermöglichen."
+        };
+
+        const backdrop = document.getElementById('modal-backdrop');
+        const modalTitle = document.getElementById('modal-title');
+        const modalBody = document.getElementById('modal-body');
+        const modalClose = document.getElementById('modal-close');
+
+        function openModal(pluginName) {
+            modalTitle.textContent = pluginName;
+            modalBody.textContent = pluginDescriptions[pluginName] || "Für dieses Plugin ist noch keine ausführliche Erklärung hinterlegt.";
+            backdrop.classList.add('open');
+        }
+
+        function closeModal() {
+            backdrop.classList.remove('open');
+        }
+
+        document.querySelectorAll('.info-btn').forEach(btn => {
+            btn.addEventListener('click', () => openModal(btn.dataset.plugin));
+        });
+
+        modalClose.addEventListener('click', closeModal);
+        backdrop.addEventListener('click', (e) => {
+            if (e.target === backdrop) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
 </body>
 </html>
