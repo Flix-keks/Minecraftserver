@@ -249,10 +249,10 @@
 <body>
     <div class="bossbars">
         <div class="bossbar">
-            <div class="bossbar-label nether">Nether Eröffnung — 17.</div>
+            <div class="bossbar-label nether">Nether Eröffnung — 17.1.2027</div>
             <div class="bossbar-track">
                 <div class="bossbar-fill nether" id="netherBar"></div>
-                <span class="bossbar-pct" id="netherPct">17.</span>
+                <span class="bossbar-pct" id="netherPct">17.1.2027</span>
             </div>
         </div>
         <div class="bossbar">
@@ -338,20 +338,20 @@
 
             function netherProgress() {
                 const now = new Date();
-                const target = new Date(now.getFullYear(), now.getMonth(), 17, 0, 0, 0);
+                const target = new Date(2027, 0, 17, 0, 0, 0);   // 17.01.2027
+                const start  = new Date(2026, 11, 17, 0, 0, 0);  // Startpunkt: 17.12.2026
                 if (now >= target) return 100;
-                const start = new Date(now.getFullYear(), now.getMonth(), 1);
-                const total = target - start;
-                const done = now - start;
-                return Math.max(0, Math.min(100, Math.round((done / total) * 100)));
+                if (now <= start) return 0;
+                const pct = ((now - start) / (target - start)) * 100;
+                return Math.max(0, Math.min(100, Math.round(pct)));
             }
 
             function initBossbars() {
-                setBossbar(netherBar, netherPct, 0, '17.');
+                setBossbar(netherBar, netherPct, 0, '17.1.2027');
                 setBossbar(endBar, endPct, 0, 'Soon');
                 requestAnimationFrame(() => {
                     requestAnimationFrame(() => {
-                        setBossbar(netherBar, netherPct, netherProgress(), '17.');
+                        setBossbar(netherBar, netherPct, netherProgress(), '17.1.2027');
                         setBossbar(endBar, endPct, 12, 'Soon');
                     });
                 });
