@@ -21,12 +21,8 @@
             padding: 28px 16px 70px;
         }
 
-        .wrap {
-            max-width: 980px;
-            margin: 0 auto;
-        }
+        .wrap { max-width: 980px; margin: 0 auto; }
 
-        /* Top Nav */
         .top {
             display: flex;
             justify-content: space-between;
@@ -60,7 +56,6 @@
             border-color: transparent;
         }
 
-        /* Title */
         h1 {
             margin: 0 0 10px;
             font-size: clamp(2rem, 5vw, 2.8rem);
@@ -87,7 +82,6 @@
             font-size: 1.05rem;
         }
 
-        /* Feature cards */
         .feature {
             position: relative;
             background: rgba(15, 23, 42, 0.82);
@@ -102,9 +96,7 @@
         .feature::before {
             content: "";
             position: absolute;
-            left: 0;
-            top: 0;
-            bottom: 0;
+            left: 0; top: 0; bottom: 0;
             width: 4px;
             background: linear-gradient(180deg, var(--accent-a), var(--accent-b));
         }
@@ -115,22 +107,12 @@
             box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
         }
 
-        .feature.pvp {
-            --accent-a: #ef4444;
-            --accent-b: #f97316;
-        }
-        .feature.carry {
-            --accent-a: #2dd4bf;
-            --accent-b: #22d3ee;
-        }
-        .feature.pack {
-            --accent-a: #a855f7;
-            --accent-b: #ec4899;
-        }
-        .feature.admin {
-            --accent-a: #fbbf24;
-            --accent-b: #f59e0b;
-        }
+        .feature.display { --accent-a: #2dd4bf; --accent-b: #a855f7; }
+        .feature.teleport { --accent-a: #38bdf8; --accent-b: #6366f1; }
+        .feature.survival { --accent-a: #ef4444; --accent-b: #f97316; }
+        .feature.world { --accent-a: #a855f7; --accent-b: #ec4899; }
+        .feature.bots { --accent-a: #22d3ee; --accent-b: #818cf8; }
+        .feature.admin { --accent-a: #fbbf24; --accent-b: #f59e0b; }
 
         .feature-head {
             display: flex;
@@ -167,15 +149,6 @@
             margin-top: 3px;
         }
 
-        .feature p {
-            margin: 0 0 12px;
-            color: #e2e8f0;
-            line-height: 1.6;
-            font-size: 0.98rem;
-        }
-
-        .feature p:last-child { margin-bottom: 0; }
-
         .points {
             list-style: none;
             margin: 0;
@@ -191,7 +164,7 @@
             border: 1px solid rgba(255, 255, 255, 0.06);
             border-radius: 12px;
             color: #e2e8f0;
-            line-height: 1.5;
+            line-height: 1.55;
             font-size: 0.95rem;
         }
 
@@ -245,7 +218,7 @@
         }
 
         .admin-box {
-            margin-top: 8px;
+            margin-top: 10px;
             padding: 14px 16px;
             border-radius: 12px;
             background: rgba(251, 191, 36, 0.08);
@@ -286,114 +259,164 @@
         </div>
 
         <h1>Server Features</h1>
-        <p class="sub">PvP · Tragen · Rucksack · Admin – alles auf einen Blick</p>
+        <p class="sub">Anzeige · Teleport · Survival · Welt · Bots · Verwaltung</p>
 
-        <!-- PvP -->
-        <section class="feature pvp">
+        <!-- Anzeige -->
+        <section class="feature display">
+            <div class="feature-head">
+                <div class="icon">📋</div>
+                <h2>
+                    Anzeige
+                    <span>Tabliste · Stream · Join</span>
+                </h2>
+            </div>
+            <ul class="points">
+                <li>
+                    Tabliste im Stil <strong>Türkis–Schwarz–Lila</strong> mit sichtbaren
+                    Spielern, Slots, Ping, Spielzeit und Todeszahl.
+                    <span class="tag ok">PrismaTab</span>
+                </li>
+                <li>
+                    <code>/stream</code> zeigt <strong>[STREAMT]</strong> bis zum Ausloggen.
+                </li>
+                <li>
+                    Dazu: Serverlisten-Design, Join-/Quit-Texte und ein
+                    <strong>Willkommensbuch mit Weblink</strong>.
+                </li>
+            </ul>
+        </section>
+
+        <!-- Teleport -->
+        <section class="feature teleport">
+            <div class="feature-head">
+                <div class="icon">⚡</div>
+                <h2>
+                    Teleport
+                    <span>TPA · Homes · Spawn</span>
+                </h2>
+            </div>
+            <ul class="points">
+                <li>
+                    <code>/tpa</code> gilt <strong>60 Sekunden</strong>;
+                    <code>/tpaccept</code> und <code>/tpdeny</code> reagieren darauf.
+                </li>
+                <li>
+                    <code>/sethome</code>, <code>/home</code>, <code>/homes</code> und
+                    <code>/delhome</code> verwalten deine Homes.
+                </li>
+                <li>
+                    <code>/spawn</code> nutzt den mit <code>/setspawn</code> gesetzten Spawn.
+                </li>
+            </ul>
+        </section>
+
+        <!-- Survival -->
+        <section class="feature survival">
             <div class="feature-head">
                 <div class="icon">⚔</div>
                 <h2>
-                    PvP
-                    <span>Kampf · Timer · Gräber</span>
+                    Survival
+                    <span>PvP · Gräber · Tragen · Rucksack</span>
                 </h2>
             </div>
             <ul class="points">
                 <li>
-                    Bekommst du von einem anderen Spieler Schaden, sind
-                    <strong>20 Sekunden lang keine Befehle</strong> nutzbar.
+                    PvP-Treffer sperren dem Getroffenen <strong>20 Sekunden</strong> lang Befehle.
                     <span class="tag warn">Combat-Tag</span>
                 </li>
                 <li>
-                    Jeder weitere Treffer <strong>startet den Timer neu</strong>.
+                    Beim Tod oder Kampf-Logout gehen die Items ins <strong>Grab</strong>;
+                    nach <strong>7½ Minuten</strong> fallen sie heraus.
                 </li>
                 <li>
-                    Loggst du dich in dieser Zeit aus, landet dein Inventar in einem
-                    <strong>Grab</strong>.
+                    <code>Schleichen + Rechtsklick</code> mit leerer Haupthand hebt
+                    <strong>Truhen, Fässer samt Inhalt und Spawner</strong> an;
+                    <code>Schleichen + F</code> setzt sie ab. Füllung bremst bis zu
+                    <strong>60&nbsp;%</strong>.
                 </li>
                 <li>
-                    Gräber bleiben standardmäßig <strong>7½ Minuten</strong> stehen –
-                    danach fällt der Inhalt zu Boden.
+                    Acht Stöcke um ein Leder ergeben einen <strong>färbbaren 27-Slot-Rucksack</strong>;
+                    Rechtsklick öffnet ihn, das Ressourcenpaket liefert die Grafik.
                 </li>
             </ul>
         </section>
 
-        <!-- Tragen -->
-        <section class="feature carry">
+        <!-- Welt -->
+        <section class="feature world">
             <div class="feature-head">
-                <div class="icon">📦</div>
+                <div class="icon">🌍</div>
                 <h2>
-                    Tragen
-                    <span>Truhen · Fässer · Spawner</span>
+                    Welt
+                    <span>Dimensionen · Drache · Loot</span>
                 </h2>
             </div>
             <ul class="points">
                 <li>
-                    <strong>Truhen und Fässer samt Inhalt</strong> sowie
-                    <strong>Spawner</strong> nimmst du mit
-                    <code>Schleichen + Rechtsklick</code> bei
-                    <strong>leerer Haupthand</strong> auf.
+                    Nether und End starten <strong>gesperrt</strong>
+                    (<code>/dimension</code>.
+                    <span class="tag info">Coming Soon</span>
                 </li>
                 <li>
-                    Zum Absetzen: auf eine Blockfläche schauen und
-                    <code>Schleichen + F</code> drücken.
+                    Der Drache hat <strong>drei Angriffsphasen</strong>;
+                    das Ei bergst du <strong>5 Sekunden in der Hocke</strong>.
                 </li>
                 <li>
-                    Andere Spieler sehen die Last. Je voller sie ist,
-                    desto <strong>langsamer</strong> wirst du.
-                    <span class="tag ok">Realistisch</span>
+                    Seltene Funde werden ausgedünnt; der Streitkolben kostet
+                    <strong>extra Netherit</strong>.
                 </li>
             </ul>
         </section>
 
-        <!-- Rucksack -->
-        <section class="feature pack">
+        <!-- Bots -->
+        <section class="feature bots">
             <div class="feature-head">
-                <div class="icon">🎒</div>
+                <div class="icon">🤖</div>
                 <h2>
-                    Rucksack
-                    <span>Craft · 27 Slots · gebunden</span>
+                    Bots
+                    <span>NPCs für alle Spieler</span>
                 </h2>
             </div>
             <ul class="points">
                 <li>
-                    Crafting: <strong>acht Stöcke um ein Leder</strong>
-                    (wie eine Leiter, Mitte = Leder).
+                    <code>/bot</code> ist für <strong>alle Spieler freigegeben</strong>.
+                    <span class="tag ok">Open</span>
                 </li>
                 <li>
-                    <code>Rechtsklick</code> mit dem Rucksack in der Haupthand öffnet
-                    standardmäßig <strong>27 Plätze</strong>.
+                    Mit <code>/bot &lt;Name&gt;</code> kannst du bis zu
+                    <strong>zwei NPCs gleichzeitig</strong> haben – auch über Neustarts hinweg.
                 </li>
                 <li>
-                    Der Inhalt ist an <strong>dich und genau dieses Item</strong> gebunden.
-                    <span class="tag info">Kein Teilen</span>
+                    Mit <code>/bot kill &lt;Name&gt;</code> machst du einen Platz frei.
                 </li>
                 <li>
-                    Beim Tod fällt der Rucksack standardmäßig zu Boden.
-                </li>
-                <li>
-                    Die eigene Optik siehst du erst mit dem
-                    <strong>Ressourcenpaket</strong>. Im Pluginordner liegt
-                    <code>Backpack-Anleitung.txt</code>.
+                    Fremde und alte NPCs ohne Besitzer darf nur entfernen, wer
+                    <code>prismatab.bot</code> hat (standardmäßig OPs).
+                    <span class="tag info">Permission</span>
                 </li>
             </ul>
         </section>
 
-        <!-- Admin -->
+        <!-- Verwaltung -->
         <section class="feature admin">
             <div class="feature-head">
                 <div class="icon">⚙</div>
                 <h2>
-                    Für dich als Admin
-                    <span>Config · Sicherheit</span>
+                    Verwaltung
+                    <span>Rechte · Rezepte · Config</span>
                 </h2>
             </div>
             <ul class="points">
                 <li>
-                    Alle Einstellungen liegen in
-                    <code>plugins/PrismaTab/config.yml</code>.
+                    <code>/rechte</code> und <code>/permission</code> verwalten Rechte;
+                    <code>standard</code> gilt für alle.
                 </li>
                 <li>
-                    <strong>GrimAC</strong> ist für zusätzliche Warnungen optional.
+                    Dazu: <code>/rezept</code>, <code>/servernachricht</code> und
+                    <code>/opsperre inf</code> (dauerhaft).
+                </li>
+                <li>
+                    <strong>GrimAC</strong> ist optional. Einstellungen:
+                    <code>plugins/PrismaTab/config.yml</code>.
                 </li>
             </ul>
             <div class="admin-box">
