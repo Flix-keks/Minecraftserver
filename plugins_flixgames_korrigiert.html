@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FlixGames.net – Plugins">
+    <link rel="canonical" href="https://flixgames.net/plugins.html">
+    <title>Plugins – FlixGames.net</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 20% 10%, rgba(45, 212, 191, 0.35) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(168, 85, 247, 0.4) 0%, transparent 45%),
+                linear-gradient(160deg, #020617 0%, #0f172a 40%, #1e1b4b 100%);
+            background-attachment: fixed;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 24px 16px 60px;
+        }
+        .wrap { max-width: 1000px; margin: 0 auto; }
+        .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+        .back, .nav a {
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(45, 212, 191, 0.7);
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: transform 0.18s ease, background-color 0.18s ease;
+        }
+        .back:hover, .nav a:hover { background: linear-gradient(135deg, #14b8a6, #7c3aed); transform: translateY(-2px); }
+        .nav { display: flex; flex-wrap: wrap; gap: 8px; }
+        .nav a.active { background: linear-gradient(135deg, #14b8a6, #7c3aed); }
+        h1 {
+            margin: 0 0 8px;
+            font-size: 2.4rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-align: center;
+            background: linear-gradient(90deg, #2dd4bf, #a855f7, #c084fc, #2dd4bf);
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            animation: titleGlow 8s linear infinite;
+        }
+        @keyframes titleGlow { from { background-position: 0% 50%; } to { background-position: 200% 50%; } }
+        .sub { text-align: center; color: #cbd5e1; margin: 0 0 28px; }
+        .commands-btn {
+            display: table;
+            margin: 0 auto 28px;
+            padding: 12px 22px;
+            border-radius: 999px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 800;
+            background: linear-gradient(135deg, #14b8a6, #7c3aed);
+            border: 1px solid rgba(153, 246, 228, 0.65);
+            box-shadow: 0 8px 24px rgba(20, 184, 166, 0.2);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+        .commands-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(124, 58, 237, 0.3);
+        }
+        .card {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(45, 212, 191, 0.4);
+            border-radius: 16px;
+            padding: 16px 18px;
+            margin-bottom: 12px;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+        }
+        .card h2 { margin: 0 0 6px; font-size: 1.05rem; color: #ccfbf1; line-height: 1.3; }
+        .card p { margin: 0; color: #e2e8f0; line-height: 1.5; font-size: 0.92rem; }
+        .tag {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            padding: 3px 9px;
+            border-radius: 999px;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+        .tag.ok { background: rgba(45, 212, 191, 0.2); color: #99f6e4; border: 1px solid rgba(45, 212, 191, 0.6); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+        .grid .card { margin-bottom: 0; }
+
+        /* Info-Button */
+        .info-btn {
+            flex: 0 0 auto;
+            cursor: pointer;
+            color: #fff;
+            background: rgba(124, 58, 237, 0.25);
+            border: 1px solid rgba(168, 85, 247, 0.65);
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+            align-self: flex-start;
+        }
+        .info-btn:hover {
+            background: linear-gradient(135deg, #14b8a6, #7c3aed);
+            border-color: transparent;
+            transform: translateY(-1px);
+        }
+
+        /* Modal / Popup */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.78);
+            backdrop-filter: blur(6px);
+            display: none;
+            place-items: center;
+            padding: 16px;
+            z-index: 1000;
+        }
+        .modal-backdrop.open { display: grid; }
+        .modal {
+            width: 100%;
+            max-width: 520px;
+            background: #0f172a;
+            border: 1px solid rgba(45, 212, 191, 0.6);
+            border-radius: 20px;
+            padding: 22px 24px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+            animation: popIn 0.18s ease;
+        }
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .modal-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .modal-title {
+            margin: 0;
+            font-size: 1.3rem;
+            color: #99f6e4;
+        }
+        .modal-close {
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            font-weight: bold;
+            line-height: 1;
+        }
+        .modal-close:hover { background: rgba(239, 68, 68, 0.35); border-color: rgba(239, 68, 68, 0.7); }
+        .modal-body {
+            margin: 0;
+            color: #e2e8f0;
+            line-height: 1.6;
+            font-size: 0.96rem;
+        }
+
+        .hint { text-align: center; color: #94a3b8; font-size: 0.85rem; margin-top: 24px; }
+        @media (max-width: 700px) { h1 { font-size: 1.8rem; } }
+        @media (prefers-reduced-motion: reduce) { h1 { animation: none; } .back, .nav a, .info-btn { transition: none; } }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="top">
+            <a class="back" href="index.html">← Startseite</a>
+            <div class="nav">
+                <a href="regeln.html">Regeln</a>
+                <a href="commands.html">Commands</a>
+                <a href="date.html">Date</a>
+                <a class="active" href="plugins.html">Plugins</a>
+            </div>
+        </div>
+        <h1>Plugins</h1>
+        <p class="sub">Diese Plugins laufen auf dem Server.</p>
+        <p class="sub" style="margin-top:-12px">6 Plugins installiert – klicke auf „Erklärung“, um Details zu sehen.</p>
+        <a class="commands-btn" href="commands.html">⌘ Alle Commands anzeigen</a>
+
+        <div class="grid" id="plugin-grid">
+            <div class="card"><div><div class="card-head"><h2>BedrockSimpleVoice-Bukkit <span class="tag ok">v0.4.0</span></h2><button class="info-btn" data-plugin="BedrockSimpleVoice-Bukkit">Erklärung</button></div><p>Ergänzung für Voice-Chat auf dem Server mit Unterstützung für Bedrock-Spieler.</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>Geyser-Spigot</h2><button class="info-btn" data-plugin="Geyser-Spigot">Erklärung</button></div><p>Ermöglicht Bedrock-Spielern, dem Java-Server beizutreten.</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>FlixPlugins</h2><button class="info-btn" data-plugin="FlixPlugins">Erklärung</button></div><p>Eigenes FlixGames-Plugin mit serverinternen Zusatzfunktionen.</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>ViaBackwards <span class="tag ok">v5.13.2</span></h2><button class="info-btn" data-plugin="ViaBackwards">Erklärung</button></div><p>Erlaubt Spielern mit älteren Minecraft-Versionen, dem Server beizutreten.</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>ViaVersion <span class="tag ok">v5.13.2</span></h2><button class="info-btn" data-plugin="ViaVersion">Erklärung</button></div><p>Ermöglicht Verbindungen mit unterschiedlichen Minecraft-Versionen.</p></div></div>
+            <div class="card"><div><div class="card-head"><h2>voicechat-bukkit <span class="tag ok">v2.6.25</span></h2><button class="info-btn" data-plugin="voicechat-bukkit">Erklärung</button></div><p>Aktiviert den Simple Voice Chat auf dem Minecraft-Server.</p></div></div>
+        </div>
+
+        <p class="hint">Plugin-Liste gemäß der aktuell bereitgestellten Server-Dateiliste.</p>
+    </div>
+
+    <!-- Popup-Fenster für die Plugin-Erklärungen -->
+    <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal">
+            <div class="modal-top">
+                <h2 class="modal-title" id="modal-title">Plugin</h2>
+                <button class="modal-close" id="modal-close" aria-label="Schließen">&times;</button>
+            </div>
+            <p class="modal-body" id="modal-body"></p>
+        </div>
+    </div>
+
+    <script>
+        const pluginDescriptions = {
+            "BedrockSimpleVoice-Bukkit": "Ergänzt den Voice-Chat um Unterstützung für Bedrock-Spieler. Welche Funktionen verfügbar sind, hängt von der Plugin-Konfiguration ab.",
+            "Geyser-Spigot": "Ermöglicht Crossplay: Spieler mit der Minecraft Bedrock Edition können dem Java-Server beitreten.",
+            "FlixPlugins": "Eigenes Plugin von FlixGames.net. Es bündelt zusätzliche, serverspezifische Funktionen; welche Funktionen verfügbar sind, hängt von der eingebauten Plugin-Version ab.",
+            "ViaBackwards": "Erlaubt Spielern mit älteren Minecraft-Versionen, auf einem Server mit einer neueren unterstützten Version zu spielen.",
+            "ViaVersion": "Ermöglicht Verbindungen von Spielern mit unterschiedlichen unterstützten Minecraft-Versionen.",
+            "voicechat-bukkit": "Aktiviert Simple Voice Chat auf dem Server, damit Spieler per Mikrofon miteinander sprechen können."
+        };
+
+        const backdrop = document.getElementById('modal-backdrop');
+        const modalTitle = document.getElementById('modal-title');
+        const modalBody = document.getElementById('modal-body');
+        const modalClose = document.getElementById('modal-close');
+
+        function openModal(pluginName) {
+            modalTitle.textContent = pluginName;
+            modalBody.textContent = pluginDescriptions[pluginName] || "Für dieses Plugin ist noch keine ausführliche Erklärung hinterlegt.";
+            backdrop.classList.add('open');
+        }
+
+        function closeModal() {
+            backdrop.classList.remove('open');
+        }
+
+        document.querySelectorAll('.info-btn').forEach(btn => {
+            btn.addEventListener('click', () => openModal(btn.dataset.plugin));
+        });
+
+        modalClose.addEventListener('click', closeModal);
+        backdrop.addEventListener('click', (e) => {
+            if (e.target === backdrop) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+</body>
+</html>
