@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FlixGames.net – Features">
+    <title>Features – FlixGames.net</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 15% 0%, rgba(45, 212, 191, 0.28) 0%, transparent 42%),
+                radial-gradient(circle at 90% 85%, rgba(168, 85, 247, 0.32) 0%, transparent 48%),
+                linear-gradient(165deg, #020617 0%, #0f172a 45%, #1e1b4b 100%);
+            background-attachment: fixed;
+            color: #f8fafc;
+            font-family: Arial, Helvetica, sans-serif;
+            padding: 28px 16px 70px;
+        }
+
+        .wrap {
+            max-width: 980px;
+            margin: 0 auto;
+        }
+
+        /* Top Nav */
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+
+        .back, .nav a {
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(45, 212, 191, 0.65);
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .back:hover, .nav a:hover {
+            background: linear-gradient(135deg, #14b8a6, #7c3aed);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(124, 58, 237, 0.25);
+        }
+
+        .nav { display: flex; flex-wrap: wrap; gap: 8px; }
+        .nav a.active {
+            background: linear-gradient(135deg, #14b8a6, #7c3aed);
+            border-color: transparent;
+        }
+
+        /* Title */
+        h1 {
+            margin: 0 0 10px;
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-align: center;
+            background: linear-gradient(90deg, #2dd4bf, #a855f7, #c084fc, #2dd4bf);
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: titleGlow 8s linear infinite;
+        }
+
+        @keyframes titleGlow {
+            from { background-position: 0% 50%; }
+            to { background-position: 200% 50%; }
+        }
+
+        .sub {
+            text-align: center;
+            color: #94a3b8;
+            margin: 0 0 36px;
+            font-size: 1.05rem;
+        }
+
+        /* Feature cards */
+        .feature {
+            position: relative;
+            background: rgba(15, 23, 42, 0.82);
+            border: 1px solid rgba(45, 212, 191, 0.28);
+            border-radius: 20px;
+            padding: 22px 22px 20px;
+            margin-bottom: 18px;
+            overflow: hidden;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .feature::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, var(--accent-a), var(--accent-b));
+        }
+
+        .feature:hover {
+            transform: translateY(-3px);
+            border-color: rgba(168, 85, 247, 0.45);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .feature.pvp {
+            --accent-a: #ef4444;
+            --accent-b: #f97316;
+        }
+        .feature.carry {
+            --accent-a: #2dd4bf;
+            --accent-b: #22d3ee;
+        }
+        .feature.pack {
+            --accent-a: #a855f7;
+            --accent-b: #ec4899;
+        }
+        .feature.admin {
+            --accent-a: #fbbf24;
+            --accent-b: #f59e0b;
+        }
+
+        .feature-head {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            font-size: 1.45rem;
+            background: linear-gradient(135deg, var(--accent-a), var(--accent-b));
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+            flex-shrink: 0;
+        }
+
+        .feature h2 {
+            margin: 0;
+            font-size: 1.35rem;
+            letter-spacing: 0.03em;
+        }
+
+        .feature h2 span {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #94a3b8;
+            margin-top: 3px;
+        }
+
+        .feature p {
+            margin: 0 0 12px;
+            color: #e2e8f0;
+            line-height: 1.6;
+            font-size: 0.98rem;
+        }
+
+        .feature p:last-child { margin-bottom: 0; }
+
+        .points {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            gap: 10px;
+        }
+
+        .points li {
+            position: relative;
+            padding: 12px 14px 12px 40px;
+            background: rgba(0, 0, 0, 0.28);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            color: #e2e8f0;
+            line-height: 1.5;
+            font-size: 0.95rem;
+        }
+
+        .points li::before {
+            content: "▸";
+            position: absolute;
+            left: 14px;
+            top: 12px;
+            color: var(--accent-a);
+            font-weight: 900;
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 3px 9px;
+            border-radius: 999px;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+
+        .tag.warn {
+            background: rgba(239, 68, 68, 0.18);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.55);
+        }
+
+        .tag.ok {
+            background: rgba(45, 212, 191, 0.15);
+            color: #99f6e4;
+            border: 1px solid rgba(45, 212, 191, 0.5);
+        }
+
+        .tag.info {
+            background: rgba(168, 85, 247, 0.18);
+            color: #d8b4fe;
+            border: 1px solid rgba(168, 85, 247, 0.5);
+        }
+
+        code {
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(168, 85, 247, 0.45);
+            color: #e9d5ff;
+            padding: 2px 7px;
+            border-radius: 6px;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 0.9em;
+        }
+
+        .admin-box {
+            margin-top: 8px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            background: rgba(251, 191, 36, 0.08);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            color: #fde68a;
+            line-height: 1.55;
+            font-size: 0.92rem;
+        }
+
+        .hint {
+            text-align: center;
+            color: #64748b;
+            font-size: 0.85rem;
+            margin-top: 28px;
+        }
+
+        @media (max-width: 700px) {
+            .feature-head { align-items: flex-start; }
+            .icon { width: 42px; height: 42px; font-size: 1.2rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            h1 { animation: none; }
+            .feature, .back, .nav a { transition: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="top">
+            <a class="back" href="index.html">← Startseite</a>
+            <div class="nav">
+                <a href="regeln.html">Regeln</a>
+                <a href="commands.html">Commands</a>
+                <a href="date.html">Date</a>
+                <a href="plugins.html">Plugins</a>
+            </div>
+        </div>
+
+        <h1>Server Features</h1>
+        <p class="sub">PvP · Tragen · Rucksack · Admin – alles auf einen Blick</p>
+
+        <!-- PvP -->
+        <section class="feature pvp">
+            <div class="feature-head">
+                <div class="icon">⚔</div>
+                <h2>
+                    PvP
+                    <span>Kampf · Timer · Gräber</span>
+                </h2>
+            </div>
+            <ul class="points">
+                <li>
+                    Bekommst du von einem anderen Spieler Schaden, sind
+                    <strong>20 Sekunden lang keine Befehle</strong> nutzbar.
+                    <span class="tag warn">Combat-Tag</span>
+                </li>
+                <li>
+                    Jeder weitere Treffer <strong>startet den Timer neu</strong>.
+                </li>
+                <li>
+                    Loggst du dich in dieser Zeit aus, landet dein Inventar in einem
+                    <strong>Grab</strong>.
+                </li>
+                <li>
+                    Gräber bleiben standardmäßig <strong>7½ Minuten</strong> stehen –
+                    danach fällt der Inhalt zu Boden.
+                </li>
+            </ul>
+        </section>
+
+        <!-- Tragen -->
+        <section class="feature carry">
+            <div class="feature-head">
+                <div class="icon">📦</div>
+                <h2>
+                    Tragen
+                    <span>Truhen · Fässer · Spawner</span>
+                </h2>
+            </div>
+            <ul class="points">
+                <li>
+                    <strong>Truhen und Fässer samt Inhalt</strong> sowie
+                    <strong>Spawner</strong> nimmst du mit
+                    <code>Schleichen + Rechtsklick</code> bei
+                    <strong>leerer Haupthand</strong> auf.
+                </li>
+                <li>
+                    Zum Absetzen: auf eine Blockfläche schauen und
+                    <code>Schleichen + F</code> drücken.
+                </li>
+                <li>
+                    Andere Spieler sehen die Last. Je voller sie ist,
+                    desto <strong>langsamer</strong> wirst du.
+                    <span class="tag ok">Realistisch</span>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Rucksack -->
+        <section class="feature pack">
+            <div class="feature-head">
+                <div class="icon">🎒</div>
+                <h2>
+                    Rucksack
+                    <span>Craft · 27 Slots · gebunden</span>
+                </h2>
+            </div>
+            <ul class="points">
+                <li>
+                    Crafting: <strong>acht Stöcke um ein Leder</strong>
+                    (wie eine Leiter, Mitte = Leder).
+                </li>
+                <li>
+                    <code>Rechtsklick</code> mit dem Rucksack in der Haupthand öffnet
+                    standardmäßig <strong>27 Plätze</strong>.
+                </li>
+                <li>
+                    Der Inhalt ist an <strong>dich und genau dieses Item</strong> gebunden.
+                    <span class="tag info">Kein Teilen</span>
+                </li>
+                <li>
+                    Beim Tod fällt der Rucksack standardmäßig zu Boden.
+                </li>
+                <li>
+                    Die eigene Optik siehst du erst mit dem
+                    <strong>Ressourcenpaket</strong>. Im Pluginordner liegt
+                    <code>Backpack-Anleitung.txt</code>.
+                </li>
+            </ul>
+        </section>
+
+        <!-- Admin -->
+        <section class="feature admin">
+            <div class="feature-head">
+                <div class="icon">⚙</div>
+                <h2>
+                    Für dich als Admin
+                    <span>Config · Sicherheit</span>
+                </h2>
+            </div>
+            <ul class="points">
+                <li>
+                    Alle Einstellungen liegen in
+                    <code>plugins/PrismaTab/config.yml</code>.
+                </li>
+                <li>
+                    <strong>GrimAC</strong> ist für zusätzliche Warnungen optional.
+                </li>
+            </ul>
+            <div class="admin-box">
+                <strong>Vorsicht:</strong>
+                <code>/opsperre inf</code> (auch <code>/deop inf</code>) entzieht
+                <strong>allen</strong> Spielern OP und sperrt neue OP-Vergaben
+                <strong>dauerhaft</strong>.
+            </div>
+        </section>
+
+        <p class="hint">FlixGames.net · PrismaTab Features</p>
+    </div>
+</body>
+</html>
