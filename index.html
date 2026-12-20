@@ -8,121 +8,301 @@
     <meta property="og:url" content="https://flixgames.net/">
     <link rel="canonical" href="https://flixgames.net/">
     <title>FlixGames.net</title>
+
     <style>
         *, *::before, *::after { box-sizing: border-box; }
+
         body {
-            margin: 0; min-height: 100vh; display: flex; flex-direction: column;
-            justify-content: center; align-items: center;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
             background:
                 radial-gradient(circle at 20% 10%, rgba(45, 212, 191, 0.35) 0%, transparent 40%),
                 radial-gradient(circle at 85% 80%, rgba(168, 85, 247, 0.4) 0%, transparent 45%),
                 linear-gradient(160deg, #020617 0%, #0f172a 40%, #1e1b4b 100%);
-            background-attachment: fixed; color: white; font-family: Arial, sans-serif;
-            text-align: center; overflow: hidden; position: relative;
+            background-attachment: fixed;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            overflow: hidden;
+            position: relative;
         }
+
         body::before {
-            content: ""; position: absolute; inset: 0;
+            content: "";
+            position: absolute;
+            inset: 0;
             background: linear-gradient(135deg, rgba(45, 212, 191, 0.12), transparent 45%, rgba(168, 85, 247, 0.15));
             pointer-events: none;
         }
+
         .bossbars {
-            position: fixed; top: 18px; left: 50%; transform: translate3d(-50%, 0, 0);
-            z-index: 20; display: flex; flex-direction: column; gap: 10px;
-            width: min(520px, 92vw); contain: layout style;
+            position: fixed;
+            top: 18px;
+            left: 50%;
+            transform: translate3d(-50%, 0, 0);
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: min(520px, 92vw);
+            contain: layout style;
         }
+
         .bossbar { display: flex; flex-direction: column; gap: 4px; }
+
         .bossbar-label {
-            font-size: 0.78rem; font-weight: 800; letter-spacing: 0.06em;
-            text-transform: uppercase; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
         }
+
         .bossbar-label.nether { color: #fca5a5; }
         .bossbar-label.end { color: #d8b4fe; }
         .bossbar-label.opening { color: #99f6e4; }
+
         .bossbar-track {
-            height: 14px; border-radius: 4px; background: rgba(0, 0, 0, 0.55);
-            border: 2px solid rgba(255, 255, 255, 0.25); box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.4);
-            overflow: hidden; position: relative; transform: translateZ(0);
+            height: 14px;
+            border-radius: 4px;
+            background: rgba(0, 0, 0, 0.55);
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+            position: relative;
+            transform: translateZ(0);
         }
+
         .bossbar-fill {
-            height: 100%; width: 100%; transform-origin: left center;
-            transform: scaleX(0) translateZ(0); border-radius: 2px; position: relative;
+            height: 100%;
+            width: 100%;
+            transform-origin: left center;
+            transform: scaleX(0) translateZ(0);
+            border-radius: 2px;
+            position: relative;
             transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-            will-change: transform, opacity; backface-visibility: hidden;
+            will-change: transform, opacity;
+            backface-visibility: hidden;
         }
-        .bossbar-fill.nether { background: linear-gradient(90deg, #7f1d1d, #ef4444, #fbbf24); animation: pulseGlow 2.4s ease-in-out infinite; }
-        .bossbar-fill.end { background: linear-gradient(90deg, #4c1d95, #a855f7, #e9d5ff); animation: pulseGlow 2.4s ease-in-out infinite; animation-delay: 0.35s; }
-        .bossbar-fill.opening { background: linear-gradient(90deg, #0f766e, #2dd4bf, #a855f7); animation: pulseGlow 2.4s ease-in-out infinite; animation-delay: 0.7s; }
+
+        .bossbar-fill.nether {
+            background: linear-gradient(90deg, #7f1d1d, #ef4444, #fbbf24);
+            animation: pulseGlow 2.4s ease-in-out infinite;
+        }
+
+        .bossbar-fill.end {
+            background: linear-gradient(90deg, #4c1d95, #a855f7, #e9d5ff);
+            animation: pulseGlow 2.4s ease-in-out infinite;
+            animation-delay: 0.35s;
+        }
+
+        .bossbar-fill.opening {
+            background: linear-gradient(90deg, #0f766e, #2dd4bf, #a855f7);
+            animation: pulseGlow 2.4s ease-in-out infinite;
+            animation-delay: 0.7s;
+        }
+
         .bossbar-fill::after {
-            content: ""; position: absolute; inset: 0;
+            content: "";
+            position: absolute;
+            inset: 0;
             background: linear-gradient(180deg, rgba(255,255,255,0.22), transparent 55%);
             pointer-events: none;
         }
-        @keyframes pulseGlow { 0%, 100% { opacity: 0.86; } 50% { opacity: 1; } }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.86; }
+            50% { opacity: 1; }
+        }
+
         .bossbar-pct {
-            position: absolute; right: 8px; top: 50%; transform: translate3d(0, -50%, 0);
-            font-size: 0.65rem; font-weight: 700; color: #fff; text-shadow: 0 1px 3px #000;
-            z-index: 2; pointer-events: none;
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translate3d(0, -50%, 0);
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 1px 3px #000;
+            z-index: 2;
+            pointer-events: none;
         }
-        .title-container { position: relative; display: inline-block; margin-bottom: 20px; z-index: 5; }
+
+        .title-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 20px;
+            z-index: 5;
+        }
+
         h1 {
-            margin: 0; font-size: 3rem; font-weight: 900; letter-spacing: 2px;
+            margin: 0;
+            font-size: 3rem;
+            font-weight: 900;
+            letter-spacing: 2px;
             background: linear-gradient(90deg, #2dd4bf, #a855f7, #c084fc, #2dd4bf);
-            background-size: 200% 100%; -webkit-background-clip: text; background-clip: text;
-            -webkit-text-fill-color: transparent; color: transparent;
-            animation: titleGlow 8s linear infinite; will-change: background-position;
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            animation: titleGlow 8s linear infinite;
+            will-change: background-position;
         }
-        @keyframes titleGlow { from { background-position: 0% 50%; } to { background-position: 200% 50%; } }
+
+        @keyframes titleGlow {
+            from { background-position: 0% 50%; }
+            to   { background-position: 200% 50%; }
+        }
+
         .clock, .date {
-            position: fixed; top: 20px; z-index: 10; background: rgba(15, 23, 42, 0.8);
-            padding: 10px 14px; border-radius: 999px; font-size: 1rem; font-weight: 700;
-            letter-spacing: 0.5px; transform: translateZ(0);
+            position: fixed;
+            top: 20px;
+            z-index: 10;
+            background: rgba(15, 23, 42, 0.8);
+            padding: 10px 14px;
+            border-radius: 999px;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            transform: translateZ(0);
         }
+
         .clock { left: 20px; color: #ccfbf1; border: 1px solid rgba(45, 212, 191, 0.5); }
         .date  { right: 20px; color: #e9d5ff; border: 1px solid rgba(168, 85, 247, 0.5); }
-        .nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; position: relative; z-index: 5; }
-        .nav a, .nav button {
-            color: #fff; text-decoration: none; padding: 12px 18px; border-radius: 999px;
-            background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(45, 212, 191, 0.7);
-            font-weight: bold; font-size: 1rem; font-family: inherit; cursor: pointer;
-            transition: transform 0.18s ease, background-color 0.18s ease; transform: translateZ(0);
+
+        .nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            position: relative;
+            z-index: 5;
         }
+
+        .nav a, .nav button {
+            color: #fff;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(45, 212, 191, 0.7);
+            font-weight: bold;
+            font-size: 1rem;
+            font-family: inherit;
+            cursor: pointer;
+            transition: transform 0.18s ease, background-color 0.18s ease;
+            transform: translateZ(0);
+        }
+
         .nav a:hover, .nav button:hover {
             background: linear-gradient(135deg, #14b8a6, #7c3aed);
             transform: translate3d(0, -3px, 0) scale(1.03);
         }
-        #mainContent { display: flex; flex-direction: column; align-items: center; z-index: 5; }
+
+        .nav a:active, .nav button:active {
+            transform: translate3d(0, -1px, 0) scale(1.01);
+        }
+
+        #mainContent {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 5;
+        }
+
         .modal-backdrop {
-            position: fixed; inset: 0; background: rgba(2, 6, 23, 0.82); backdrop-filter: blur(6px);
-            display: none; place-items: center; padding: 20px; z-index: 50; overflow-y: auto;
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.82);
+            backdrop-filter: blur(6px);
+            display: none;
+            place-items: center;
+            padding: 20px;
+            z-index: 50;
+            overflow-y: auto;
         }
+
         .modal-backdrop.open { display: grid; }
+
         .modal {
-            width: min(820px, 95vw); max-height: 90vh; overflow-y: auto;
-            background: rgba(15, 23, 42, 0.96); border: 1px solid rgba(45, 212, 191, 0.65);
-            border-radius: 18px; padding: 20px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65); text-align: left;
+            width: min(820px, 95vw);
+            max-height: 90vh;
+            overflow-y: auto;
+            background: rgba(15, 23, 42, 0.96);
+            border: 1px solid rgba(45, 212, 191, 0.65);
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+            text-align: left;
         }
-        .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+
+        .modal-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
         .modal-head h2 { margin: 0; font-size: 1.25rem; color: #99f6e4; }
+
         .modal-close {
-            background: rgba(255, 255, 255, 0.08); color: #fff; border: 1px solid rgba(255, 255, 255, 0.25);
-            border-radius: 999px; width: 36px; height: 36px; font-size: 1.2rem; cursor: pointer;
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 999px;
+            width: 36px;
+            height: 36px;
+            font-size: 1.2rem;
+            cursor: pointer;
         }
-        .modal-close:hover { background: rgba(239, 68, 68, 0.35); border-color: rgba(239, 68, 68, 0.7); }
-        .screenshot-list { display: grid; gap: 16px; }
+
+        .modal-close:hover {
+            background: rgba(239, 68, 68, 0.35);
+            border-color: rgba(239, 68, 68, 0.7);
+        }
+
+        .screenshot-list {
+            display: grid;
+            gap: 16px;
+        }
+
         .screenshot-box {
-            background: #0b0d12; border: 1px solid rgba(168, 85, 247, 0.45);
-            border-radius: 12px; padding: 18px 20px; overflow-x: auto;
+            background: #0b0d12;
+            border: 1px solid rgba(168, 85, 247, 0.45);
+            border-radius: 12px;
+            padding: 18px 20px;
+            overflow-x: auto;
         }
-        .screenshot-box img { width: 100%; height: auto; display: block; border-radius: 8px; }
-        .screenshot-caption { margin: 10px 0 0; color: #cbd5e1; font-size: 0.92rem; }
+
+        .screenshot-box img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 8px;
+        }
+
+        .screenshot-caption {
+            margin: 10px 0 0;
+            color: #cbd5e1;
+            font-size: 0.92rem;
+        }
+
         @media (max-width: 700px) {
             .clock, .date { font-size: 0.8rem; padding: 8px 10px; }
             h1 { font-size: 2.1rem; }
             .bossbars { top: 70px; }
         }
+
         @media (prefers-reduced-motion: reduce) {
             h1, .bossbar-fill { animation: none !important; }
             .bossbar-fill, .nav a, .nav button { transition: none !important; }
+            .nav a:hover, .nav button:hover { transform: none; }
         }
     </style>
 </head>
@@ -154,7 +334,11 @@
     <div id="mainContent">
         <div id="clock" class="clock" aria-live="polite"></div>
         <div id="date" class="date" aria-live="polite"></div>
-        <div class="title-container"><h1>Prod by FlixGames</h1></div>
+
+        <div class="title-container">
+            <h1>Prod by FlixGames</h1>
+        </div>
+
         <div class="nav">
             <a href="regeln.html">Regeln</a>
             <a href="commands_flixgames_aktualisiert.html">Commands</a>
@@ -174,11 +358,17 @@
             </div>
             <div class="screenshot-list">
                 <div class="screenshot-box">
-                    <img alt="LuckPerms Konsole" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='120'%3E%3Crect width='1200' height='120' fill='%230d0f14'/%3E%3Ctext x='24' y='72' fill='%23e5e7eb' font-family='Consolas,monospace' font-size='34'%3E%5B19%3A35%3A52 INFO%5D%3A %5BLP%5D The vanilla OP system is disabled on this server.%3C/text%3E%3C/svg%3E">
+                    <img
+                        alt="Server-Konsole: LuckPerms – The vanilla OP system is disabled on this server."
+                        src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='120' viewBox='0 0 1200 120'%3E%3Crect width='1200' height='120' fill='%230d0f14'/%3E%3Ctext x='24' y='72' fill='%23e5e7eb' font-family='Consolas,monospace' font-size='34'%3E%5B19%3A35%3A52 INFO%5D%3A %5BLP%5D The vanilla OP system is disabled on this server.%3C/text%3E%3C/svg%3E"
+                    >
                     <p class="screenshot-caption">Konsolen-Meldung: LuckPerms deaktiviert Vanilla-OP.</p>
                 </div>
                 <div class="screenshot-box">
-                    <img alt="Rucksack Rezept" src="screenshot-rucksack.png">
+                    <img
+                        alt="Rucksack craften: acht Stöcke um ein Leder – färbbar, Rechtsklick zum Öffnen, +3 Rüstung"
+                        src="screenshot-rucksack.png"
+                    >
                     <p class="screenshot-caption">Rucksack: 8× Stock + 1× Leder in der Mitte · färbbar · Rechtsklick öffnet · +3 Rüstung.</p>
                 </div>
             </div>
@@ -188,6 +378,7 @@
     <script>
         (() => {
             'use strict';
+
             const clockEl = document.getElementById('clock');
             const dateEl = document.getElementById('date');
             const netherBar = document.getElementById('netherBar');
@@ -196,57 +387,103 @@
             const netherPct = document.getElementById('netherPct');
             const endPct = document.getElementById('endPct');
             const openingPct = document.getElementById('openingPct');
+
             const screenshotsBtn = document.getElementById('screenshotsBtn');
             const screenshotsModal = document.getElementById('screenshotsModal');
             const closeScreenshotsModal = document.getElementById('closeScreenshotsModal');
 
-            const openScreenshots = () => screenshotsModal.classList.add('open');
-            const closeScreenshots = () => screenshotsModal.classList.remove('open');
+            function openScreenshots() { screenshotsModal.classList.add('open'); }
+            function closeScreenshots() { screenshotsModal.classList.remove('open'); }
+
             screenshotsBtn.addEventListener('click', openScreenshots);
             closeScreenshotsModal.addEventListener('click', closeScreenshots);
-            screenshotsModal.addEventListener('click', (e) => { if (e.target === screenshotsModal) closeScreenshots(); });
-            document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeScreenshots(); });
+            screenshotsModal.addEventListener('click', (e) => {
+                if (e.target === screenshotsModal) closeScreenshots();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeScreenshots();
+            });
 
-            const timeFmt = new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit', hour12: false });
-            const dateFmt = new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' });
-            let lastMinute = -1, lastDateKey = '';
+            const timeFmt = new Intl.DateTimeFormat('de-DE', {
+                timeZone: 'Europe/Berlin',
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: false
+            });
+            const dateFmt = new Intl.DateTimeFormat('de-DE', {
+                timeZone: 'Europe/Berlin',
+                weekday: 'long',
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            });
+
+            let lastMinute = -1;
+            let lastDateKey = '';
 
             function updateClock(now = new Date()) {
                 const minute = now.getMinutes();
-                if (minute !== lastMinute) { lastMinute = minute; clockEl.textContent = timeFmt.format(now) + ' Uhr'; }
-                const dateKey = now.getFullYear() + '-' + now.getMonth() + '-' + nowDate();
-                if (dateKey !== lastDateKey) { lastDateKey = dateKey; dateEl.textContent = dateFmt.format(now); }
+                if (minute !== lastMinute) {
+                    lastMinute = minute;
+                    clockEl.textContent = timeFmt.format(now) + ' Uhr';
+                }
+                const dateKey = now.getFullYear() + '-' + now.getMonth() + '-' + now.getDate();
+                if (dateKey !== lastDateKey) {
+                    lastDateKey = dateKey;
+                    dateEl.textContent = dateFmt.format(now);
+                }
             }
+
             function startClock() {
                 updateClock();
-                setTimeout(() => { updateClock(); setInterval(updateClock, 1000); }, 1000 - (Date.now() % 1000));
+                const msToNextSecond = 1000 - (Date.now() % 1000);
+                setTimeout(() => {
+                    updateClock();
+                    setInterval(() => updateClock(), 1000);
+                }, msToNextSecond);
             }
+
             function setBossbar(barEl, pctEl, value, labelText) {
                 const v = Math.max(0, Math.min(100, Number(value) || 0));
                 barEl.style.transform = 'scaleX(' + (v / 100) + ') translateZ(0)';
                 pctEl.textContent = labelText != null ? labelText : (v + '%');
             }
+
             function netherProgress() {
-                const DAY = 86400000, now = new Date();
-                const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-                const start = new Date(2026, 11, 17), target = new Date(2027, 0, 17);
+                const DAY = 86400000;
+                const now = new Date();
+                const today  = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+                const start  = new Date(2026, 11, 17);
+                const target = new Date(2027, 0, 17);
                 const totalDays = Math.round((target - start) / DAY);
-                const daysDone = Math.round((today - start) / DAY);
+                const daysDone  = Math.round((today - start) / DAY);
                 if (daysDone >= totalDays) return 100;
                 if (daysDone <= 0) return 0;
                 return Math.round((daysDone / totalDays) * 100);
             }
+
+            function refreshNether() {
+                setBossbar(netherBar, netherPct, netherProgress(), '17.1.2027');
+            }
+
             function initBossbars() {
                 setBossbar(netherBar, netherPct, 0, '17.1.2027');
                 setBossbar(endBar, endPct, 0, 'Soon');
                 setBossbar(openingBar, openingPct, 0, '8./9.1.2027');
-                requestAnimationFrame(() => requestAnimationFrame(() => {
-                    setBossbar(netherBar, netherPct, netherProgress(), '17.1.2027');
-                    setBossbar(endBar, endPct, 12, 'Soon');
-                    setBossbar(openingBar, openingPct, 100, '8./9.1.2027');
-                }));
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        setBossbar(netherBar, netherPct, netherProgress(), '17.1.2027');
+                        setBossbar(endBar, endPct, 12, 'Soon');
+                        setBossbar(openingBar, openingPct, 100, '8./9.1.2027');
+                    });
+                });
             }
-            document.addEventListener('visibilitychange', () => { if (!document.hidden) updateClock(); });
+
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden) { updateClock(); refreshNether(); }
+            });
+            setInterval(refreshNether, 3600000);
+
             startClock();
             initBossbars();
         })();
